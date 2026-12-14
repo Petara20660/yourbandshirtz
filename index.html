@@ -196,6 +196,48 @@
     display: block; width: fit-content; margin-top: 1.75rem;
     background: var(--paper); color: var(--ink); box-shadow: 5px 5px 0 var(--pink);
   }
+  .ad .button.ghost {
+    background: transparent; color: var(--paper); border: 3px solid var(--paper);
+    margin-top: .9rem; padding: .7rem 1.5rem; font: inherit; font-weight: 700; cursor: pointer;
+  }
+  .ad .button.ghost:hover { background: var(--paper); color: var(--ink); }
+
+  .modal { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; padding: 1.25rem; }
+  .modal[hidden] { display: none; }
+  .modal-backdrop { position: absolute; inset: 0; background: rgba(20,20,20,.85); }
+  .modal-box {
+    position: relative; width: 100%; max-width: 34rem; max-height: min(88vh, 52rem); overflow: auto;
+    background-color: var(--ink);
+    background-image: radial-gradient(rgba(255,253,245,.08) 1.5px, transparent 1.7px);
+    background-size: 14px 14px;
+    color: var(--white); padding: 2.75rem 1.5rem 2rem;
+    box-shadow: 10px 10px 0 var(--pink);
+  }
+  .modal-box::before {
+    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1.1rem;
+    background: repeating-linear-gradient(-45deg, var(--paper) 0 14px, var(--ink) 14px 28px);
+  }
+  .modal-box h3 {
+    font-family: "Roboto", "Arial Black", Arial, sans-serif; font-weight: 900; letter-spacing: -.02em;
+    font-size: clamp(1.4rem, 4vw, 2rem); white-space: nowrap; color: var(--paper);
+    text-shadow: 3px 3px 0 var(--pink); margin: 0 0 1.25rem; padding-right: 2.75rem;
+  }
+  .modal-close {
+    position: absolute; top: 1.6rem; right: 1rem; width: 2.6rem; height: 2.6rem; padding: 0;
+    background: var(--pink); color: var(--white); border: 0; border-radius: 3px; cursor: pointer;
+    font-size: 1.6rem; font-weight: 900; line-height: 1; box-shadow: 3px 3px 0 var(--paper);
+  }
+  .modal-close:hover { transform: translate(1px, 1px); box-shadow: 2px 2px 0 var(--paper); }
+  .modal-photo { background: var(--white); padding: .7rem; box-shadow: 7px 7px 0 var(--pink); max-width: 22rem; margin: 0 auto 1.5rem; }
+  .modal-photo img { display: block; width: 100%; height: auto; }
+  .modal-content .color-text {
+    background: rgba(255,253,245,.06); border: 2px dashed rgba(255,253,245,.35);
+    padding: 1rem 1.25rem; font-size: .95rem; line-height: 1.6;
+  }
+  .modal-content .color-text h4 { color: var(--paper); margin: 0 0 .5rem; }
+  .modal-content .color-text ul, .modal-content .color-text ol { margin: .25rem 0 .25rem 1.25rem; padding: 0; }
+  .modal-content .color-note { font-size: .9rem; opacity: .8; margin: 0; }
+  body.modal-open { overflow: hidden; }
   .ad + .ad { margin-top: 3.25rem; }
   .ad .extra { margin: 0 0 1rem; font-weight: 700; color: var(--paper); }
   .ad .prices + .extra { margin-top: .25rem; }
@@ -543,6 +585,7 @@
           <p class="note">Hinnat sis. alv.</p>
           <p class="stamp">Ilmainen toimitus tuotteille!</p>
           <a class="button" href="#quote" data-product="T-paita: Fruit of the Loom Iconic (tarjous)">Pyydä tarjous</a>
+          <button class="button ghost" type="button" data-colors="iconic">Katso värit ja koot</button>
         </div>
       </div>
 
@@ -577,6 +620,7 @@
           <p class="note">Hinnat sis. alv.</p>
           <p class="stamp">Ilmainen toimitus tuotteille!</p>
           <a class="button" href="#quote" data-product="T-paita: Fruit of the Loom Valueweight (tarjous)">Pyydä tarjous</a>
+          <button class="button ghost" type="button" data-colors="valueweight">Katso värit ja koot</button>
         </div>
       </div>
 
@@ -596,6 +640,7 @@
           <p class="note">Hinnat sis. alv.</p>
           <p class="stamp">Ilmainen toimitus tuotteille!</p>
           <a class="button" href="#quote" data-product="T-paita: Fruit of the Loom Valueweight DTF (tarjous)">Pyydä tarjous</a>
+          <button class="button ghost" type="button" data-colors="dtf">Katso värit ja koot</button>
         </div>
       </div>
 
@@ -614,6 +659,7 @@
           <p class="note">Hinnat sis. alv.</p>
           <p class="stamp">Ilmainen toimitus tuotteille!</p>
           <a class="button" href="#quote" data-product="T-paita: Gildan 64000 (tarjous)">Pyydä tarjous</a>
+          <button class="button ghost" type="button" data-colors="gildan">Katso värit ja koot</button>
         </div>
       </div>
 
@@ -633,6 +679,7 @@
           <p class="extra">KYSY HINTAA DTF-PAINATUKSELLA!</p>
           <p class="stamp">Ilmainen toimitus tuotteille!</p>
           <a class="button" href="#quote" data-product="Pitkähihainen: Fruit of the Loom Iconic 195 (tarjous)">Pyydä tarjous</a>
+          <button class="button ghost" type="button" data-colors="iconic195">Katso värit ja koot</button>
         </div>
       </div>
 
@@ -652,6 +699,7 @@
           <p class="extra">KYSY HINTAA DTF-PAINATUKSELLA!</p>
           <p class="stamp">Ilmainen toimitus tuotteille!</p>
           <a class="button" href="#quote" data-product="Collegepaita: Fruit of the Loom Iconic Premium (tarjous)">Pyydä tarjous</a>
+          <button class="button ghost" type="button" data-colors="college">Katso värit ja koot</button>
         </div>
       </div>
 
@@ -671,6 +719,7 @@
           <p class="note">Hinnat sis. alv.</p>
           <p class="stamp">Ilmainen toimitus tuotteille!</p>
           <a class="button" href="#quote" data-product="Kangaskassi">Pyydä tarjous</a>
+          <button class="button ghost" type="button" data-colors="kangaskassi">Katso värit ja koot</button>
         </div>
       </div>
 
@@ -691,6 +740,7 @@
           <p class="note">Hinnat sis. alv.</p>
           <p class="stamp">Ilmainen toimitus tuotteille!</p>
           <a class="button" href="#quote" data-product="Lippis">Pyydä tarjous</a>
+          <button class="button ghost" type="button" data-colors="lippis">Katso värit ja koot</button>
         </div>
       </div>
 
@@ -710,6 +760,7 @@
           <p class="note">Hinnat sis. alv.</p>
           <p class="stamp">Ilmainen toimitus tuotteille!</p>
           <a class="button" href="#quote" data-product="Huppari">Pyydä tarjous</a>
+          <button class="button ghost" type="button" data-colors="huppari">Katso värit ja koot</button>
         </div>
       </div>
 
@@ -729,6 +780,7 @@
           <p class="note">Hinnat sis. alv. KYSY HINTAA DTF-PAINATUKSELLA!</p>
           <p class="stamp">Ilmainen toimitus!</p>
           <a class="button" href="#quote" data-product="Keikkapaketti: T-paita + kangaskassi (tarjous)">Pyydä tarjous</a>
+          <button class="button ghost" type="button" data-colors="keikkapaketti">Katso värit ja koot</button>
         </div>
       </div>
 
@@ -743,6 +795,7 @@
           <p class="desc">Painatetaan logosi tai design kokonaisuutena laadukkaalle kangasbannerille, tuultaläpäisevälle mesh-kankaalle tai tukevalle PVC:lle. Kaikki materiaalit ovat B1-paloturvallisuussertifioituja – saat mukaan sertifikaatin keikkapaikkaa varten.</p>
           <p class="note">Tilaus yhdestä kappaleesta alkaen – määräalennukset useammasta! Pyydä tarjous haluamastasi koosta ja määrästä.</p>
           <a class="button" href="#banderollitarjous">Pyydä tarjous</a>
+          <button class="button ghost" type="button" data-colors="banderolli">Katso värit ja koot</button>
         </div>
       </div>
     </div>
@@ -1102,6 +1155,51 @@
   <div class="wrap">Bändimerchiä jo vuodesta 2014 · yourbandshirtz.fi<br>Yourbandshirtz.fi - Art Safari Osk (Y-2243330-9)</div>
 </footer>
 
+  <div class="modal" id="varit-modal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="varit-title">
+      <button class="modal-close" type="button" data-close aria-label="Sulje ikkuna">&times;</button>
+      <h3 id="varit-title">Värit ja koot</h3>
+      <div class="modal-content"></div>
+    </div>
+  </div>
+
+  <div id="color-data" hidden>
+    <div data-panel="iconic" data-title="Fruit of the Loom Iconic">
+      <p class="color-note">Värivalikoima ja kokotiedot lisätään pian.</p>
+    </div>
+    <div data-panel="valueweight" data-title="Fruit of the Loom Valueweight">
+      <p class="color-note">Värivalikoima ja kokotiedot lisätään pian.</p>
+    </div>
+    <div data-panel="dtf" data-title="DTF-printti T-paitoihin">
+      <p class="color-note">Värivalikoima ja kokotiedot lisätään pian.</p>
+    </div>
+    <div data-panel="gildan" data-title="Gildan 64000">
+      <p class="color-note">Värivalikoima ja kokotiedot lisätään pian.</p>
+    </div>
+    <div data-panel="iconic195" data-title="Pitkähihainen Iconic 195">
+      <p class="color-note">Värivalikoima ja kokotiedot lisätään pian.</p>
+    </div>
+    <div data-panel="college" data-title="Collegepaita Iconic Premium">
+      <p class="color-note">Värivalikoima ja kokotiedot lisätään pian.</p>
+    </div>
+    <div data-panel="kangaskassi" data-title="Kangaskassi">
+      <p class="color-note">Värivalikoima ja kokotiedot lisätään pian.</p>
+    </div>
+    <div data-panel="lippis" data-title="Lippis">
+      <p class="color-note">Värivalikoima ja kokotiedot lisätään pian.</p>
+    </div>
+    <div data-panel="huppari" data-title="Huppari">
+      <p class="color-note">Värivalikoima ja kokotiedot lisätään pian.</p>
+    </div>
+    <div data-panel="keikkapaketti" data-title="Keikkapaketti">
+      <p class="color-note">Värivalikoima ja kokotiedot lisätään pian.</p>
+    </div>
+    <div data-panel="banderolli" data-title="Kangasbanderolli">
+      <p class="color-note">Materiaali- ja kokotiedot lisätään pian.</p>
+    </div>
+  </div>
+
 <script>
 (function () {
   var h = document.querySelector(".hero h1"), row = document.querySelector(".hero-top"),
@@ -1223,6 +1321,37 @@
   if (!sel) return;
   document.querySelectorAll("[data-product]").forEach(function (a) {
     a.addEventListener("click", function () { sel.value = a.getAttribute("data-product"); });
+  });
+})();
+
+(function () {
+  var modal = document.getElementById("varit-modal"),
+      data = document.getElementById("color-data");
+  if (!modal || !data) return;
+  var title = modal.querySelector("#varit-title"),
+      content = modal.querySelector(".modal-content");
+
+  function openModal(key) {
+    var panel = data.querySelector('[data-panel="' + key + '"]');
+    if (!panel) return;
+    title.textContent = panel.getAttribute("data-title") || "Värit ja koot";
+    content.innerHTML = panel.innerHTML;
+    modal.hidden = false;
+    document.body.classList.add("modal-open");
+    modal.querySelector(".modal-close").focus();
+  }
+  function closeModal() {
+    modal.hidden = true;
+    document.body.classList.remove("modal-open");
+  }
+  document.querySelectorAll("[data-colors]").forEach(function (btn) {
+    btn.addEventListener("click", function () { openModal(btn.getAttribute("data-colors")); });
+  });
+  modal.addEventListener("click", function (e) {
+    if (e.target.closest("[data-close]")) closeModal();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !modal.hidden) closeModal();
   });
 })();
 
