@@ -184,6 +184,7 @@
     font-family: Impact, "Arial Narrow Bold", sans-serif; font-size: 2rem; color: var(--paper); white-space: nowrap;
   }
   .ad .note { margin: 0 0 1.25rem; font-size: .9rem; opacity: .85; }
+  .ad .desc { margin: 0 0 1.25rem; font-size: .92rem; line-height: 1.55; opacity: .9; }
   .ad .stamp {
     display: inline-block; margin: 0; padding: .3rem 1rem; border: 4px solid var(--pink); color: var(--pink);
     font-family: Impact, "Arial Narrow Bold", sans-serif; text-transform: uppercase; font-size: 1.6rem;
@@ -736,9 +737,10 @@
 
         <div>
           <h3>Kangas-<br>banderolli</h3>
-          <p class="extra">3000 × 3000 mm omalla logolla</p>
-          <p class="note">Kaikki mitat ja muodot mahdollisia – pyydä tarjous!</p>
-          <a class="button" href="#quote" data-product="Kangasbanderolli">Pyydä tarjous</a>
+          <p class="extra">500 × 500 mm – 3000 × 10 000 mm</p>
+          <p class="desc">Painatetaan logosi tai design kokonaisuutena laadukkaalle kangasbannerille, tuultaläpäisevälle mesh-kankaalle tai tukevalle PVC:lle. Kaikki materiaalit ovat B1-paloturvallisuussertifioituja – saat mukaan sertifikaatin keikkapaikkaa varten.</p>
+          <p class="note">Tilaus yhdestä kappaleesta alkaen – määräalennukset useammasta! Pyydä tarjous haluamastasi koosta ja määrästä.</p>
+          <a class="button" href="#banderollitarjous">Pyydä tarjous</a>
         </div>
       </div>
     </div>
@@ -861,6 +863,90 @@
         <button class="button" type="submit">Lähetä tarjouspyyntö</button>
         <p class="qf-status" role="status" aria-live="polite"></p>
         <p class="qf-alt">Tai lähetä viesti: <a href="mailto:yourbandshirts@gmail.com?subject=Paitatarjous">yourbandshirts@gmail.com</a></p>
+      </form>
+    </div>
+  </section>
+
+  <section id="banderollitarjous" class="dark">
+    <div class="wrap">
+      <h2>Banderollitarjous</h2>
+      <p>Valitse materiaali ja koko, niin lähetämme tarjouksen. Kaikki materiaalit ovat B1-paloturvallisia ja saat mukaan sertifikaatin keikkapaikkaa varten.</p>
+
+      <form class="qform" name="banderolli-tarjous" method="POST" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="banderolli-tarjous">
+        <p class="qf-hp" aria-hidden="true"><label>Älä täytä tätä: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+
+        <div class="qform-brand">Yourbandshirtz.fi – Banderolli</div>
+
+        <fieldset>
+          <legend>Yhteystiedot</legend>
+          <div class="qf-grid">
+            <div class="qf-row">
+              <label for="bf-band">Bändin / yrityksen nimi</label>
+              <input id="bf-band" name="nimi" type="text" required autocomplete="organization">
+            </div>
+            <div class="qf-row">
+              <label for="bf-email">Sähköposti</label>
+              <input id="bf-email" name="email" type="email" required autocomplete="email">
+            </div>
+          </div>
+          <div class="qf-row">
+            <label for="bf-phone">Puhelinnumero <span class="qf-opt">(vapaaehtoinen)</span></label>
+            <input id="bf-phone" name="puhelin" type="tel" autocomplete="tel">
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Banderolli</legend>
+          <div class="qf-grid">
+            <div class="qf-row">
+              <label for="bf-material">Materiaali</label>
+              <select id="bf-material" name="materiaali" required>
+                <option value="">Valitse materiaali</option>
+                <option>Kangasbanneri</option>
+                <option>Mesh-kangas (tuultaläpäisevä)</option>
+                <option>PVC</option>
+                <option>En tiedä / ehdottakaa</option>
+              </select>
+            </div>
+            <div class="qf-row">
+              <label for="bf-size">Koko</label>
+              <select id="bf-size" name="koko" required>
+                <option value="">Valitse koko</option>
+                <option>500 × 500 mm</option>
+                <option>1000 × 1000 mm</option>
+                <option>2000 × 1000 mm</option>
+                <option>3000 × 3000 mm</option>
+                <option>Muu koko (kerro lisätiedoissa)</option>
+              </select>
+            </div>
+          </div>
+          <div class="qf-row">
+            <label for="bf-qty">Määrä (kpl)</label>
+            <input id="bf-qty" name="maara" type="number" min="1" step="1" value="1" required>
+          </div>
+          <div class="qf-row">
+            <label for="bf-file">Painotiedosto <span class="qf-opt">(vapaaehtoinen)</span></label>
+            <input id="bf-file" name="kuvatiedosto" type="file" accept=".png,.jpg,.jpeg,.pdf,.svg,.ai,.eps">
+            <small>PNG, PDF tai SVG toimii parhaiten. Enimmäiskoko 8 Mt. Isomman tiedoston voit lähettää sähköpostilla.</small>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Aikataulu ja lisätiedot</legend>
+          <div class="qf-row">
+            <label for="bf-deadline">Milloin banderollin pitää olla valmiina? <span class="qf-opt">(vapaaehtoinen)</span></label>
+            <input id="bf-deadline" name="toivottu-valmistumispaiva" type="text" placeholder="esim. festarit 12.7. tai &quot;ei kiirettä&quot;">
+          </div>
+          <div class="qf-row">
+            <label for="bf-msg">Lisätiedot <span class="qf-opt">(vapaaehtoinen)</span></label>
+            <textarea id="bf-msg" name="lisatiedot" rows="4" placeholder="Kerro mm. omasta mitasta, sijoittelusta tai muista toiveista"></textarea>
+          </div>
+        </fieldset>
+
+        <button class="button" type="submit">Lähetä tarjouspyyntö</button>
+        <p class="qf-status" role="status" aria-live="polite"></p>
+        <p class="qf-alt">Tai lähetä viesti: <a href="mailto:yourbandshirts@gmail.com?subject=Banderollitarjous">yourbandshirts@gmail.com</a></p>
       </form>
     </div>
   </section>
@@ -1093,8 +1179,8 @@
 })();
 
 (function () {
-  var form = document.querySelector('form[name="tarjouspyynto"]');
-  if (!form) return;
+  var forms = document.querySelectorAll('form[name="tarjouspyynto"], form[name="banderolli-tarjous"]');
+  forms.forEach(function (form) {
   var status = form.querySelector(".qf-status"), btn = form.querySelector('button[type="submit"]');
   form.addEventListener("submit", function (e) {
     e.preventDefault();
@@ -1114,6 +1200,7 @@
         status.textContent = "Lähetys ei onnistunut. Yritä uudelleen tai lähetä viesti osoitteeseen yourbandshirts@gmail.com.";
       })
       .finally(function () { btn.disabled = false; btn.textContent = label; });
+  });
   });
 })();
 
