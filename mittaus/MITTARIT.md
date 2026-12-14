@@ -29,4 +29,4 @@ Kolme tiedostoa, jotka avautuvat Exceliin tai Google Sheetsiin (erotinmerkki puo
 1. **Kirjaa kanava aina** — pyydä tarjouspyynnön yhteydessä: "mistä löysit meidät?" jos se ei näy itsestään
 2. **ESIMERKKI-rivit** voi poistaa kun oikeita tietoja tulee
 3. Kate-laskuri kk-yhteenvedossa on valmiiksi 68 % (osuuskunnan kulut 32 % tuotosta)
-4. Kun tiedät kunkin kanavan tilauskonversion (tilaukset ÷ tarjouspyynnöt), tiedät mihin next 50 €/kk mainosbudjetti kannattaa suunnata
+4. Kun tiedät kunkin kanavan tilauskonversion (tilaukset ÷ tarjouspyynnöt), tiedät mihin seuraava 50 €/kk mainosbudjetti kannattaa suunnata
