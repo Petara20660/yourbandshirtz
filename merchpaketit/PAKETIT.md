@@ -11,9 +11,9 @@ Hinnat laskettu yourbandshirtz.fi:n listahinnoista (FoL Iconic -paita, FoL Iconi
 ## Nimien perustelut
 
 Nimet nousevat arvojärjestyksessä kuin bändin urapolku: soundcheck on alku, headliner on tavoite.
-- **SOUNDCHECK** – ensimmäinen, kevyt paketti: bändin perusvarusteet keikkaa varten. Kertoo " aloittajalle, että tämä on oikea paikka aloittaa
+- **SOUNDCHECK** – ensimmäinen, kevyt paketti: bändin perusvarusteet keikkaa varten. Kertoo aloittajalle, että tämä on oikea paikka aloittaa
 - **TOUR BUS** – keskipaketti kiertuevolyymille: nimi lupaa, että tämä riittää koko reissuun. Suurin kassimäärä, koska kiertueella paidat myyvät ja kassit kantavat
-- **HEADLINER** – pääpackage festareille ja levyjulkaisuille: suurin alennus kpl-hinnassa (4,50 €/paita) ja kassit kaupan päälle tekevät siitä selvän "paras valinta" -vaihtoehdon
+- **HEADLINER** – pääpaketti festareille ja levyjulkaisuille: suurin alennus kpl-hinnassa (4,50 €/paita) ja kassit kaupan päälle tekevät siitä selvän "paras valinta" -vaihtoehdon
 
 ## Mainostemppu (ei tarroja)
 
