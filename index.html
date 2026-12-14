@@ -886,6 +886,7 @@
     <div class="wrap">
       <h2>Muu merch</h2>
       <p class="lead">Tarrat, julisteet, roll-up-bannerit ja muu painettu mainosmateriaali bändille. Sama laatu ja nopea toimitus kuin paidoissakin – kerro tarpeesi, niin tehdään tarjous!</p>
+      <a class="button" href="#merchitarjous">Pyydä tarjous</a>
 
       <div class="ad" id="merch-tarrat">
         <div class="photo notape">
@@ -901,7 +902,7 @@
             <li><span class="qty">500 kpl <span>50 × 50 mm</span></span><span class="price">110 €</span></li>
           </ol>
           <p class="note">Hinnat sis. alv. Kysy myös muotoonleikattua tarraa ja eri kokoja saat tarjouksen pikapuoliin!</p>
-          <a class="button" href="#quote" data-product="Tarrat 50 × 50 mm (tarjous)">Pyydä tarjous</a>
+          <a class="button" href="#merchitarjous" data-product="Tarrat 50 × 50 mm (tarjous)">Pyydä tarjous</a>
         </div>
       </div>
 
@@ -919,7 +920,7 @@
             <li><span class="qty">250 kpl <span>A3 kiiltävä juliste</span></span><span class="price">159 €</span></li>
           </ol>
           <p class="note">Hinnat sis. alv. Kysy myös muita kokoja, saat tarjouksen pikapuoliin!</p>
-          <a class="button" href="#quote" data-product="Julisteet A3 (tarjous)">Pyydä tarjous</a>
+          <a class="button" href="#merchitarjous" data-product="Julisteet A3 (tarjous)">Pyydä tarjous</a>
         </div>
       </div>
     </div>
@@ -968,8 +969,6 @@
               <option>Collegepaita: Fruit of the Loom Iconic Premium (tarjous)</option>
               <option>Keikkapaketti: T-paita + kangaskassi (tarjous)</option>
               <option>Kangasbanderolli</option>
-              <option>Tarrat 50 × 50 mm (tarjous)</option>
-              <option>Julisteet A3 (tarjous)</option>
               <option>T-paita: Gildan 64000 (tarjous)</option>
               <option>T-paita: muu malli</option>
               <option>Huppari</option>
@@ -1141,6 +1140,81 @@
         <button class="button" type="submit">Lähetä tarjouspyyntö</button>
         <p class="qf-status" role="status" aria-live="polite"></p>
         <p class="qf-alt">Tai lähetä viesti: <a href="mailto:yourbandshirts@gmail.com?subject=Banderollitarjous">yourbandshirts@gmail.com</a></p>
+      </form>
+    </div>
+  </section>
+
+  <section id="merchitarjous" class="dark">
+    <div class="wrap">
+      <h2>Pyydä tarjous – Muu merch</h2>
+      <p>Tarrat, julisteet, roll-upit ja muu painatus. Kerro tuote, määrä ja aikataulu, niin lähetämme tarjouksen.</p>
+
+      <form class="qform" name="merch-tarjous" method="POST" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="merch-tarjous">
+        <p class="qf-hp" aria-hidden="true"><label>Älä täytä tätä: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+
+        <div class="qform-brand">Yourbandshirtz.fi – Muu merch</div>
+
+        <fieldset>
+          <legend>Yhteystiedot</legend>
+          <div class="qf-grid">
+            <div class="qf-row">
+              <label for="mf-name">Bändin / yrityksen nimi</label>
+              <input id="mf-name" name="nimi" type="text" required autocomplete="organization">
+            </div>
+            <div class="qf-row">
+              <label for="mf-email">Sähköposti</label>
+              <input id="mf-email" name="email" type="email" required autocomplete="email">
+            </div>
+          </div>
+          <div class="qf-row">
+            <label for="mf-phone">Puhelinnumero <span class="qf-opt">(vapaaehtoinen)</span></label>
+            <input id="mf-phone" name="puhelin" type="tel" autocomplete="tel">
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Tuote</legend>
+          <div class="qf-grid">
+            <div class="qf-row">
+              <label for="mf-product">Tuote</label>
+              <select id="mf-product" name="tuote" required>
+                <option value="">Valitse tuote</option>
+                <option>Tarrat 50 × 50 mm (tarjous)</option>
+                <option>Muotoonleikattu tarra (tarjous)</option>
+                <option>Julisteet A3 (tarjous)</option>
+                <option>Julisteet, muu koko (tarjous)</option>
+                <option>Roll-up-banneri (tarjous)</option>
+                <option>Muu tuote / en tiedä</option>
+              </select>
+            </div>
+            <div class="qf-row">
+              <label for="mf-qty">Määrä (kpl)</label>
+              <input id="mf-qty" name="maara" type="number" min="1" step="1" value="1" required>
+            </div>
+          </div>
+          <div class="qf-row">
+            <label for="mf-file">Painotiedosto <span class="qf-opt">(vapaaehtoinen)</span></label>
+            <input id="mf-file" name="kuvatiedosto" type="file" accept=".png,.jpg,.jpeg,.pdf,.svg,.ai,.eps">
+            <small>PNG, PDF tai SVG toimii parhaiten. Enimmäiskoko 8 Mt. Isomman tiedoston voit lähettää sähköpostilla.</small>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Aikataulu ja lisätiedot</legend>
+          <div class="qf-row">
+            <label for="mf-deadline">Milloin tuotteiden pitää olla valmiina? <span class="qf-opt">(vapaaehtoinen)</span></label>
+            <input id="mf-deadline" name="toivottu-valmistumispaiva" type="text" placeholder="esim. festarit 12.7. tai &quot;ei kiirettä&quot;">
+          </div>
+          <div class="qf-row">
+            <label for="mf-msg">Lisätiedot <span class="qf-opt">(vapaaehtoinen)</span></label>
+            <textarea id="mf-msg" name="lisatiedot" rows="4" placeholder="Kerro mm. toivotusta koosta, materiaalista tai muista toiveista"></textarea>
+          </div>
+        </fieldset>
+
+        <button class="button" type="submit">Lähetä tarjouspyyntö</button>
+        <p class="qf-status" role="status" aria-live="polite"></p>
+        <p class="qf-alt">Tai lähetä viesti: <a href="mailto:yourbandshirts@gmail.com?subject=Merch-tarjous">yourbandshirts@gmail.com</a></p>
       </form>
     </div>
   </section>
@@ -1526,7 +1600,7 @@
 })();
 
 (function () {
-  var forms = document.querySelectorAll('form[name="tarjouspyynto"], form[name="banderolli-tarjous"]');
+  var forms = document.querySelectorAll('form[name="tarjouspyynto"], form[name="banderolli-tarjous"], form[name="merch-tarjous"]');
   forms.forEach(function (form) {
   var status = form.querySelector(".qf-status"), btn = form.querySelector('button[type="submit"]');
   form.addEventListener("submit", function (e) {
@@ -1552,10 +1626,17 @@
 })();
 
 (function () {
-  var sel = document.getElementById("qf-product");
-  if (!sel) return;
+  var sels = [document.getElementById("qf-product"), document.getElementById("mf-product")].filter(Boolean);
+  if (!sels.length) return;
   document.querySelectorAll("[data-product]").forEach(function (a) {
-    a.addEventListener("click", function () { sel.value = a.getAttribute("data-product"); });
+    a.addEventListener("click", function () {
+      var v = a.getAttribute("data-product");
+      sels.forEach(function (s) {
+        for (var i = 0; i < s.options.length; i++) {
+          if (s.options[i].value === v) { s.value = v; break; }
+        }
+      });
+    });
   });
 })();
 
