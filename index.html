@@ -249,6 +249,29 @@
   #products .lead-insta a { display: inline-flex; align-items: center; gap: .55rem; padding: .4rem .9rem; border: 3px solid var(--ink); font-weight: 700; text-decoration: none; }
   #products .lead-insta a:hover { background: var(--ink); color: var(--paper); }
 
+  .prodnav { display: flex; flex-wrap: wrap; gap: .55rem; margin: 0 0 2.25rem; padding: 0; list-style: none; }
+  .prodnav a {
+    display: inline-block; padding: .4rem .95rem; border: 3px solid var(--ink); background: var(--white); color: var(--ink);
+    font-weight: 700; font-size: .9rem; text-decoration: none; border-radius: 3px; box-shadow: 3px 3px 0 var(--pink);
+  }
+  .prodnav a:hover { background: var(--ink); color: var(--paper); }
+  @media (max-width: 720px) {
+    .prodnav { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: .5rem; }
+    .prodnav li { flex: 0 0 auto; }
+    .prodnav a { white-space: nowrap; }
+  }
+  .ad[id] { scroll-margin-top: 1.5rem; }
+
+  .totop {
+    position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 50; display: inline-block;
+    padding: .7rem 1.1rem; background: var(--ink); color: var(--paper); font-weight: 700; font-size: .95rem;
+    text-decoration: none; border-radius: 3px; box-shadow: 5px 5px 0 var(--pink);
+    opacity: 0; visibility: hidden; transform: translateY(.5rem);
+    transition: opacity .25s ease, transform .25s ease, visibility .25s;
+  }
+  .totop.show { opacity: 1; visibility: visible; transform: none; }
+  .totop:hover { transform: translate(2px, 2px); box-shadow: 3px 3px 0 var(--pink); }
+
   #quote p { max-width: 36rem; }
 
   /* ---------- UKK ---------- */
@@ -421,7 +444,7 @@
 
   footer { padding: 1.75rem 0; font-size: .9rem; }
   @media (max-width: 400px) { .ad { padding: 3.25rem 1rem 1.5rem; gap: 2rem; } .prices .price { font-size: 1.6rem; } .photo { max-width: 90%; } }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .button:hover { transform: none; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .button:hover { transform: none; } .totop { transition: none; } .totop:hover { transform: none; } }
 
   /* Mobiili: Fruit of the Loom -mainos samaan mittakaavaan kuin Gildan-kuvamainos (kaikki koot skaalautuvat kortin leveyden mukaan) */
   @media (max-width: 640px) {
@@ -570,7 +593,21 @@
       <h2>Tuotteet</h2>
       <p class="lead">Tässä kysytyimpiä tuotteitamme. Valikoimistamme löydät näiden lisäksi myös laajan skaalan tuotteita eri tekstiilin valmistajilta. Kysy lisää ja pyydä tarjous!</p>
       <p class="lead-insta"><a href="https://www.instagram.com/yourbandshirtz/" target="_blank" rel="noopener" aria-label="Katso myös työnäytteemme instassa ja inspiroidu: @yourbandshirtz"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span>Katso myös työnäytteemme instassa ja inspiroidu</span></a></p>
-      <div class="ad">
+      <ul class="prodnav" id="tuotevalikko" aria-label="Siirry tuotteeseen">
+        <li><a href="#tuote-iconic">Iconic</a></li>
+        <li><a href="#tuote-valueweight">Valueweight</a></li>
+        <li><a href="#tuote-dtf">DTF-printti</a></li>
+        <li><a href="#tuote-tourback">Tour-back</a></li>
+        <li><a href="#tuote-gildan">Gildan</a></li>
+        <li><a href="#tuote-pitkahihainen">Pitkähihainen</a></li>
+        <li><a href="#tuote-college">Collegepaita</a></li>
+        <li><a href="#tuote-kangaskassi">Kangaskassi</a></li>
+        <li><a href="#tuote-lippis">Lippis</a></li>
+        <li><a href="#tuote-huppari">Huppari</a></li>
+        <li><a href="#tuote-keikkapaketti">Keikkapaketti</a></li>
+        <li><a href="#tuote-banderolli">Banderollit</a></li>
+      </ul>
+      <div class="ad" id="tuote-iconic">
         <div class="photo">
           <img class="tint" src="tuote-iconic.webp" width="768" height="960" loading="lazy" alt="Valkoinen Fruit of the Loom Iconic -t-paita">
         </div>
@@ -589,7 +626,7 @@
         </div>
       </div>
 
-      <div class="ad flip">
+      <div class="ad flip" id="tuote-valueweight">
         <div class="photo">
           <img src="valueweight-t-paita-khaki.jpg" width="1333" height="2000" loading="lazy" alt="Khaki Fruit of the Loom Valueweight -t-paita">
         </div>
@@ -608,7 +645,7 @@
         </div>
       </div>
 
-      <div class="ad">
+      <div class="ad" id="tuote-dtf">
         <div class="photo">
           <img src="valueweight-t-paita.jpg" width="1333" height="2000" loading="lazy" alt="Navy-sininen Fruit of the Loom Valueweight -t-paita">
         </div>
@@ -628,7 +665,7 @@
         </div>
       </div>
 
-      <div class="ad">
+      <div class="ad" id="tuote-tourback">
         <div class="photo">
           <img src="valueweight-t-paita.jpg" width="1333" height="2000" loading="lazy" alt="Navy-sininen Fruit of the Loom Valueweight -t-paita">
         </div>
@@ -649,7 +686,7 @@
         </div>
       </div>
 
-      <div class="ad">
+      <div class="ad" id="tuote-gildan">
         <div class="photo">
           <img src="tuote-gildan.jpg" width="768" height="960" loading="lazy" alt="Musta Gildan 64000 -t-paita">
         </div>
@@ -668,7 +705,7 @@
         </div>
       </div>
 
-      <div class="ad">
+      <div class="ad" id="tuote-pitkahihainen">
         <div class="photo">
           <img src="tuote-iconic-195.jpg" width="1333" height="2000" loading="lazy" alt="Musta Fruit of the Loom Iconic 195 -pitkähihainen t-paita">
         </div>
@@ -688,7 +725,7 @@
         </div>
       </div>
 
-      <div class="ad flip">
+      <div class="ad flip" id="tuote-college">
         <div class="photo">
           <img src="tuote-collegepaita.jpg" width="1333" height="2000" loading="lazy" alt="Harmaa Fruit of the Loom Iconic Premium -collegepaita">
         </div>
@@ -708,7 +745,7 @@
         </div>
       </div>
 
-      <div class="ad flip">
+      <div class="ad flip" id="tuote-kangaskassi">
         <div class="photo">
           <img src="tuote-kangaskassi.jpg" width="768" height="960" loading="lazy" alt="Pinkki Stamina Mountain -kangaskassi">
         </div>
@@ -728,7 +765,7 @@
         </div>
       </div>
 
-      <div class="ad">
+      <div class="ad" id="tuote-lippis">
         <div class="photo">
           <img src="tuote-lippis.jpg" width="768" height="960" loading="lazy" alt="Musta Snapback Trucker -lippis">
         </div>
@@ -749,7 +786,7 @@
         </div>
       </div>
 
-      <div class="ad flip">
+      <div class="ad flip" id="tuote-huppari">
         <div class="photo">
           <img src="tuote-huppari.jpg" width="768" height="960" loading="lazy" alt="Beige Fruit of the Loom Iconic Premium -vetoketjuhuppari">
         </div>
@@ -769,7 +806,7 @@
         </div>
       </div>
 
-      <div class="ad">
+      <div class="ad" id="tuote-keikkapaketti">
         <div class="photo">
           <img src="keikkapaketti-kuva.jpg" width="1850" height="2000" loading="lazy" alt="Fruit of the Loom Valueweight -t-paita ja Stamina Mountain -kangaskassi">
         </div>
@@ -789,7 +826,7 @@
         </div>
       </div>
 
-      <div class="ad flip">
+      <div class="ad flip" id="tuote-banderolli">
         <div class="photo notape">
           <img src="kangasbanderolli-kuva.jpg" width="1500" height="1500" loading="lazy" alt="Keltainen kangasbanderolli, kulmissa kiinnitysrenkaat, keskellä yourbandshirtz-logo">
         </div>
@@ -1160,6 +1197,8 @@
   <div class="wrap">Bändimerchiä jo vuodesta 2014 · yourbandshirtz.fi<br>Yourbandshirtz.fi - Art Safari Osk (Y-2243330-9)</div>
 </footer>
 
+  <a class="totop" id="totop" href="#tuotevalikko">Takaisin ylös ↑</a>
+
   <div class="modal" id="varit-modal" hidden>
     <div class="modal-backdrop" data-close></div>
     <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="varit-title">
@@ -1464,6 +1503,14 @@
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && !modal.hidden) closeModal();
   });
+})();
+
+(function () {
+  var btn = document.getElementById("totop");
+  if (!btn) return;
+  window.addEventListener("scroll", function () {
+    btn.classList.toggle("show", window.scrollY > window.innerHeight);
+  }, { passive: true });
 })();
 
 (function () {
