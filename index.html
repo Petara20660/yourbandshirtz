@@ -162,6 +162,8 @@
     content: ""; position: absolute; top: -1rem; left: 50%; width: 6rem; height: 2rem;
     transform: translateX(-50%) rotate(2deg); background: rgba(255,213,46,.85);
   }
+  .photo.notape::before { content: none; }
+  .photo.notape { background: var(--paper); }
   .photo img, .photo svg { width: 100%; height: auto; display: block; }
   .photo img.tint { background: #cfcfcb; } /* vaaleanharmaa tausta, jotta valkoinen tuote erottuu */
   .ad h3 {
@@ -731,8 +733,8 @@
       </div>
 
       <div class="ad flip">
-        <div class="photo">
-          <img src="kangasbanderolli-kuva.jpg" width="680" height="670" loading="lazy" alt="Yourbandshirtz-t-paitapino keltaisella taustalla">
+        <div class="photo notape">
+          <img src="kangasbanderolli-kuva.jpg" width="714" height="695" loading="lazy" alt="Kangasbanderollimallikuva: yourbandshirtz-t-paitapino, kulmarenkaat ja aaltoileva kangaspinta">
         </div>
 
         <div>
