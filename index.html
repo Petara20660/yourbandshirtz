@@ -60,6 +60,23 @@
   }
   nav a.nav-cta:hover { text-decoration: none; transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--pink); }
 
+  .nav-drop { position: relative; }
+  .nav-drop > a::after { content: " ▾"; font-size: .85em; }
+  .nav-drop .drop-panel {
+    position: absolute; top: 100%; left: 0; z-index: 40; display: none;
+    flex-direction: column; gap: .4rem; min-width: 11.5rem;
+    margin: .55rem 0 0; padding: .8rem; list-style: none;
+    background: var(--white); border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--pink); border-radius: 3px;
+  }
+  .nav-drop.open .drop-panel { display: flex; }
+  .nav-drop .drop-panel a {
+    margin-left: 0; display: block; padding: .35rem .6rem;
+    border: 3px solid var(--ink); background: var(--white); color: var(--ink);
+    font-weight: 700; font-size: .9rem; text-decoration: none; border-radius: 3px;
+    box-shadow: 3px 3px 0 var(--pink); white-space: nowrap;
+  }
+  .nav-drop .drop-panel a:hover { background: var(--ink); color: var(--paper); text-decoration: none; }
+
   /* Hampurilaisvalikko: vain mobiili (max 640 px). Tietokone ja tabletti pysyvät ennallaan. */
   .menu-toggle { display: none; }
   nav a.insta .insta-label { display: none; }
@@ -87,6 +104,11 @@
     }
     header nav a.insta { margin: 0; display: flex; align-items: center; gap: .6rem; }
     nav a.insta .insta-label { display: inline; font-size: 1.15rem; }
+    .nav-drop .drop-panel {
+      position: static; min-width: 0; margin: 0 0 .5rem; padding: .75rem .5rem .4rem .9rem;
+      box-shadow: 3px 3px 0 var(--pink);
+    }
+    .nav-drop .drop-panel a { margin: 0 0 .45rem; padding: .4rem .6rem; border-top: 0; }
   }
 
   .hero { padding: 3rem 0 4rem; }
@@ -518,7 +540,24 @@
       <a href="#how">Näin se toimii</a>
       <a href="#printing">Painatus</a>
       <a href="#artwork">Kuvatiedosto</a>
-      <a href="#products">Tuotteet</a>
+      <div class="nav-drop">
+        <a href="#products" aria-haspopup="true" aria-expanded="false" aria-controls="nav-products-list">Tuotteet</a>
+        <ul class="drop-panel" id="nav-products-list">
+          <li><a href="#products">Kaikki tuotteet</a></li>
+          <li><a href="#tuote-iconic">Iconic</a></li>
+          <li><a href="#tuote-valueweight">Valueweight</a></li>
+          <li><a href="#tuote-dtf">DTF-printti</a></li>
+          <li><a href="#tuote-tourback">Tour-back</a></li>
+          <li><a href="#tuote-gildan">Gildan</a></li>
+          <li><a href="#tuote-pitkahihainen">Pitkähihainen</a></li>
+          <li><a href="#tuote-college">Collegepaita</a></li>
+          <li><a href="#tuote-kangaskassi">Kangaskassi</a></li>
+          <li><a href="#tuote-lippis">Lippis</a></li>
+          <li><a href="#tuote-huppari">Huppari</a></li>
+          <li><a href="#tuote-keikkapaketti">Keikkapaketti</a></li>
+          <li><a href="#tuote-banderolli">Banderollit</a></li>
+        </ul>
+      </div>
       <a href="Bandisivu.html">Bändipaketit</a>
       <a href="#references">Referenssit</a>
       <a href="#faq">UKK</a>
@@ -1511,6 +1550,30 @@
   window.addEventListener("scroll", function () {
     btn.classList.toggle("show", window.scrollY > window.innerHeight);
   }, { passive: true });
+})();
+
+(function () {
+  var drop = document.querySelector(".nav-drop");
+  if (!drop) return;
+  var trigger = drop.querySelector("a"),
+      panel = drop.querySelector(".drop-panel");
+  function setOpen(open) {
+    drop.classList.toggle("open", open);
+    trigger.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  trigger.addEventListener("click", function (e) {
+    e.preventDefault();
+    setOpen(!drop.classList.contains("open"));
+  });
+  panel.addEventListener("click", function (e) {
+    if (e.target.closest("a")) setOpen(false);
+  });
+  document.addEventListener("click", function (e) {
+    if (!drop.contains(e.target)) setOpen(false);
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") setOpen(false);
+  });
 })();
 
 (function () {
