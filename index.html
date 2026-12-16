@@ -9,7 +9,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;700&family=Roboto:wght@900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Roboto+Condensed:wght@400;700&family=Roboto:wght@400;500;900&display=swap" rel="stylesheet">
 <style>
   :root {
     --paper: #ffd52e;
@@ -21,11 +21,11 @@
   html { scroll-behavior: smooth; }
   body {
     margin: 0; background: var(--paper); color: var(--ink);
-    font-family: "Trebuchet MS", "Segoe UI", Helvetica, Arial, sans-serif;
+    font-family: "Roboto", "Trebuchet MS", "Segoe UI", Helvetica, Arial, sans-serif;
     font-size: 1.08rem; line-height: 1.6;
   }
   h1, h2, h3, .logo {
-    font-family: Impact, "Haettenschweiler", "Arial Narrow Bold", "Arial Black", sans-serif;
+    font-family: Impact, "Anton", "Haettenschweiler", "Arial Narrow Bold", "Arial Black", sans-serif;
     font-weight: 400; text-transform: uppercase; line-height: 1; margin: 0;
   }
   a { color: inherit; }
@@ -150,7 +150,7 @@
   .steps li { counter-increment: step; padding-left: 4rem; position: relative; max-width: 38rem; }
   .steps li::before {
     content: counter(step); position: absolute; left: 0; top: -.2rem;
-    font-family: Impact, "Arial Narrow Bold", sans-serif; font-size: 2.8rem; color: var(--pink); line-height: 1;
+    font-family: Impact, "Anton", "Arial Narrow Bold", sans-serif; font-size: 2.8rem; color: var(--pink); line-height: 1;
   }
   .steps strong { display: block; font-size: 1.15rem; }
 
@@ -201,19 +201,19 @@
   }
   .prices li::before {
     content: counter(track, decimal-leading-zero);
-    font-family: Impact, "Arial Narrow Bold", sans-serif; color: var(--pink); font-size: 1.4rem;
+    font-family: Impact, "Anton", "Arial Narrow Bold", sans-serif; color: var(--pink); font-size: 1.4rem;
   }
   .prices .qty { font-weight: 700; flex: 1; }
   .prices .qty span { font-weight: 400; display: block; font-size: .95rem; opacity: .85; }
   .prices .qty span.bonus { color: var(--paper); opacity: 1; font-weight: 700; }
   .prices .price {
-    font-family: Impact, "Arial Narrow Bold", sans-serif; font-size: 2rem; color: var(--paper); white-space: nowrap;
+    font-family: Impact, "Anton", "Arial Narrow Bold", sans-serif; font-size: 2rem; color: var(--paper); white-space: nowrap;
   }
   .ad .note { margin: 0 0 1.25rem; font-size: .9rem; opacity: .85; }
   .ad .desc { margin: 0 0 1.25rem; font-size: .92rem; line-height: 1.55; opacity: .9; }
   .ad .stamp {
     display: inline-block; margin: 0; padding: .3rem 1rem; border: 4px solid var(--pink); color: var(--pink);
-    font-family: Impact, "Arial Narrow Bold", sans-serif; text-transform: uppercase; font-size: 1.6rem;
+    font-family: Impact, "Anton", "Arial Narrow Bold", sans-serif; text-transform: uppercase; font-size: 1.6rem;
     letter-spacing: .04em; transform: rotate(-4deg);
   }
   .ad .button {
@@ -312,7 +312,7 @@
   .faq summary::-webkit-details-marker { display: none; }
   .faq summary::after {
     content: "+"; position: absolute; right: 1.25rem; top: 50%; transform: translateY(-50%);
-    font-family: Impact, "Haettenschweiler", "Arial Narrow Bold", "Arial Black", sans-serif;
+    font-family: Impact, "Anton", "Haettenschweiler", "Arial Narrow Bold", "Arial Black", sans-serif;
     font-size: 2rem; line-height: 1; color: var(--pink);
   }
   .faq details[open] summary { border-bottom: 3px solid var(--ink); }
@@ -348,7 +348,7 @@
   }
   .qform legend {
     float: left; width: 100%; padding: 0; margin: 0 0 1rem;
-    font-family: Impact, "Haettenschweiler", "Arial Narrow Bold", "Arial Black", sans-serif;
+    font-family: Impact, "Anton", "Haettenschweiler", "Arial Narrow Bold", "Arial Black", sans-serif;
     font-size: 1.7rem; line-height: 1; text-transform: uppercase; color: var(--paper);
   }
   .qform legend::before {
@@ -443,7 +443,7 @@
     padding: .9rem .2rem 1rem;
   }
   .caption .title {
-    font-family: Impact, "Haettenschweiler", "Arial Narrow Bold", "Arial Black", sans-serif;
+    font-family: Impact, "Anton", "Haettenschweiler", "Arial Narrow Bold", "Arial Black", sans-serif;
     text-transform: uppercase; font-size: 1.5rem; line-height: 1.05;
   }
   .caption .count {
@@ -1603,7 +1603,13 @@
     btn.setAttribute("aria-label", open ? "Sulje valikko" : "Avaa valikko");
   }
   btn.addEventListener("click", function () { setOpen(!nav.classList.contains("open")); });
-  nav.addEventListener("click", function (e) { if (e.target.closest("a")) setOpen(false); });
+  nav.addEventListener("click", function (e) {
+    var a = e.target.closest("a");
+    if (!a) return;
+    /* Tekstiilit ▾ -avain hoitaa alavalikon itse – älä sulje koko valikoa */
+    if (a.parentElement && a.parentElement.classList.contains("nav-drop")) return;
+    setOpen(false);
+  });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") setOpen(false); });
   window.addEventListener("resize", function () { if (window.innerWidth > 640) setOpen(false); });
 })();
