@@ -2,7 +2,8 @@
 <html lang="fi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#141414">
 <title>Your Band Shirtz – Bändipaidat ja merch-painatus</title>
 <meta name="description" content="Bändipaitojen painatus keikoille ja merch-pöydälle. T-paidat alk. 5,00 €/kpl, ilmainen toimitus. Pyydä tarjous, saat vedoksen ennen painatusta.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -30,7 +31,7 @@
   }
   a { color: inherit; }
   a:focus-visible, .button:focus-visible { outline: 4px solid var(--pink); outline-offset: 3px; }
-  .wrap { max-width: 58rem; margin: 0 auto; padding: 0 1.25rem; }
+  .wrap { max-width: 58rem; margin: 0 auto; padding: 0 1.25rem; padding-left: max(1.25rem, env(safe-area-inset-left)); padding-right: max(1.25rem, env(safe-area-inset-right)); }
 
   .topbar { background: var(--ink); color: var(--paper); font-size: .85rem; font-weight: 700; }
   .topbar .wrap { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .25rem .75rem; padding-top: .8rem; padding-bottom: .8rem; }
@@ -288,7 +289,7 @@
   .ad[id] { scroll-margin-top: 1.5rem; }
 
   .totop {
-    position: fixed; left: 1.25rem; right: auto; bottom: 1.25rem; z-index: 50; display: inline-block;
+    position: fixed; left: calc(1.25rem + env(safe-area-inset-left)); right: auto; bottom: calc(1.25rem + env(safe-area-inset-bottom)); z-index: 50; display: inline-block;
     padding: .7rem 1.1rem; background: var(--ink); color: var(--paper); font-weight: 700; font-size: .95rem;
     text-decoration: none; border-radius: 3px; box-shadow: 5px 5px 0 var(--pink);
     opacity: 0; visibility: hidden; transform: translateY(.5rem);
@@ -421,6 +422,11 @@
     transform: translateX(-50%) rotate(2deg); background: rgba(255,213,46,.85); pointer-events: none;
   }
   .viewport { position: relative; overflow: hidden; aspect-ratio: 1 / 1; background: var(--ink); touch-action: pan-y; }
+  /* Varafallback vanhoille selaimille ilman aspect-ratio-tukea (iOS < 15): korkeus kuvista */
+  @supports not (aspect-ratio: 1 / 1) {
+    .viewport, .track, .slide { height: auto; }
+    .slide img { height: auto; }
+  }
   .track { display: flex; height: 100%; transition: transform .35s ease; will-change: transform; }
   .track.dragging { transition: none; }
   .slide { flex: 0 0 100%; width: 100%; height: 100%; margin: 0; position: relative; }
