@@ -375,6 +375,14 @@
     outline: 4px solid var(--pink); outline-offset: 2px;
   }
   .qform input[type="file"] { padding: .5rem; }
+  .qform .file-extra { display: none; }
+  .qform .file-extra.show { display: block; }
+  .qform .addfile {
+    display: inline-block; margin: .25rem 0 1.25rem; padding: .5rem 1rem; cursor: pointer;
+    font: inherit; font-weight: 700; color: var(--paper); background: transparent;
+    border: 3px dashed var(--paper); border-radius: 3px;
+  }
+  .qform .addfile:hover { background: rgba(255,253,245,.12); }
   .qform input[type="file"]::file-selector-button {
     margin-right: .8rem; padding: .5rem 1rem; cursor: pointer;
     font: inherit; font-weight: 700; color: var(--paper); background: var(--ink);
@@ -1058,8 +1066,21 @@
           <div class="qf-row">
             <label for="qf-file">Kuvatiedosto <span class="qf-opt">(vapaaehtoinen)</span></label>
             <input id="qf-file" name="kuvatiedosto" type="file" accept=".png,.jpg,.jpeg,.pdf,.svg,.ai,.eps">
-            <small>PNG, PDF tai SVG toimii parhaiten. Enimmäiskoko 8 Mt. Isomman tiedoston voit lähettää sähköpostilla.</small>
+            <small>PNG, PDF tai SVG toimii parhaiten. Enimmäiskoko 8 Mt/tiedosto. Voit lisätä enintään 4 tiedostoa (esim. 4 eri printtiä).</small>
           </div>
+          <div class="qf-row file-extra">
+            <label for="qf-file2">Lisätiedosto 2 <span class="qf-opt">(vapaaehtoinen)</span></label>
+            <input id="qf-file2" name="kuvatiedosto2" type="file" accept=".png,.jpg,.jpeg,.pdf,.svg,.ai,.eps">
+          </div>
+          <div class="qf-row file-extra">
+            <label for="qf-file3">Lisätiedosto 3 <span class="qf-opt">(vapaaehtoinen)</span></label>
+            <input id="qf-file3" name="kuvatiedosto3" type="file" accept=".png,.jpg,.jpeg,.pdf,.svg,.ai,.eps">
+          </div>
+          <div class="qf-row file-extra">
+            <label for="qf-file4">Lisätiedosto 4 <span class="qf-opt">(vapaaehtoinen)</span></label>
+            <input id="qf-file4" name="kuvatiedosto4" type="file" accept=".png,.jpg,.jpeg,.pdf,.svg,.ai,.eps">
+          </div>
+          <button class="addfile" type="button">+ Lisää toinen tiedosto (voi olla esim. 4 eri printtiä)</button>
         </fieldset>
 
         <fieldset>
@@ -1154,8 +1175,21 @@
           <div class="qf-row">
             <label for="bf-file">Painotiedosto <span class="qf-opt">(vapaaehtoinen)</span></label>
             <input id="bf-file" name="kuvatiedosto" type="file" accept=".png,.jpg,.jpeg,.pdf,.svg,.ai,.eps">
-            <small>PNG, PDF tai SVG toimii parhaiten. Enimmäiskoko 8 Mt. Isomman tiedoston voit lähettää sähköpostilla.</small>
+            <small>PNG, PDF tai SVG toimii parhaiten. Enimmäiskoko 8 Mt/tiedosto. Voit lisätä enintään 4 tiedostoa.</small>
           </div>
+          <div class="qf-row file-extra">
+            <label for="bf-file2">Lisätiedosto 2 <span class="qf-opt">(vapaaehtoinen)</span></label>
+            <input id="bf-file2" name="kuvatiedosto2" type="file" accept=".png,.jpg,.jpeg,.pdf,.svg,.ai,.eps">
+          </div>
+          <div class="qf-row file-extra">
+            <label for="bf-file3">Lisätiedosto 3 <span class="qf-opt">(vapaaehtoinen)</span></label>
+            <input id="bf-file3" name="kuvatiedosto3" type="file" accept=".png,.jpg,.jpeg,.pdf,.svg,.ai,.eps">
+          </div>
+          <div class="qf-row file-extra">
+            <label for="bf-file4">Lisätiedosto 4 <span class="qf-opt">(vapaaehtoinen)</span></label>
+            <input id="bf-file4" name="kuvatiedosto4" type="file" accept=".png,.jpg,.jpeg,.pdf,.svg,.ai,.eps">
+          </div>
+          <button class="addfile" type="button">+ Lisää toinen tiedosto</button>
         </fieldset>
 
         <fieldset>
@@ -1229,8 +1263,21 @@
           <div class="qf-row">
             <label for="mf-file">Painotiedosto <span class="qf-opt">(vapaaehtoinen)</span></label>
             <input id="mf-file" name="kuvatiedosto" type="file" accept=".png,.jpg,.jpeg,.pdf,.svg,.ai,.eps">
-            <small>PNG, PDF tai SVG toimii parhaiten. Enimmäiskoko 8 Mt. Isomman tiedoston voit lähettää sähköpostilla.</small>
+            <small>PNG, PDF tai SVG toimii parhaiten. Enimmäiskoko 8 Mt/tiedosto. Voit lisätä enintään 4 tiedostoa.</small>
           </div>
+          <div class="qf-row file-extra">
+            <label for="mf-file2">Lisätiedosto 2 <span class="qf-opt">(vapaaehtoinen)</span></label>
+            <input id="mf-file2" name="kuvatiedosto2" type="file" accept=".png,.jpg,.jpeg,.pdf,.svg,.ai,.eps">
+          </div>
+          <div class="qf-row file-extra">
+            <label for="mf-file3">Lisätiedosto 3 <span class="qf-opt">(vapaaehtoinen)</span></label>
+            <input id="mf-file3" name="kuvatiedosto3" type="file" accept=".png,.jpg,.jpeg,.pdf,.svg,.ai,.eps">
+          </div>
+          <div class="qf-row file-extra">
+            <label for="mf-file4">Lisätiedosto 4 <span class="qf-opt">(vapaaehtoinen)</span></label>
+            <input id="mf-file4" name="kuvatiedosto4" type="file" accept=".png,.jpg,.jpeg,.pdf,.svg,.ai,.eps">
+          </div>
+          <button class="addfile" type="button">+ Lisää toinen tiedosto</button>
         </fieldset>
 
         <fieldset>
@@ -1654,6 +1701,15 @@
 })();
 
 (function () {
+  /* "Lisää toinen tiedosto" -napit: paljasta seuraava piilotettu tiedostokenttä (max 4) */
+  document.querySelectorAll(".addfile").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var next = btn.parentElement.querySelector(".file-extra:not(.show)");
+      if (next) { next.classList.add("show"); next.querySelector("input").focus(); }
+      if (!btn.parentElement.querySelector(".file-extra:not(.show)")) btn.remove();
+    });
+  });
+
   var forms = document.querySelectorAll('form[name="tarjouspyynto"], form[name="banderolli-tarjous"], form[name="merch-tarjous"]');
   forms.forEach(function (form) {
   var status = form.querySelector(".qf-status"), btn = form.querySelector('button[type="submit"]');
