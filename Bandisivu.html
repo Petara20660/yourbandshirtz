@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#141414">
+<title>Nettisivut & design | Yourbandshirtz.fi</title>
+<meta name="description" content="Bändisivu, paitamallit ja painovalmiit tiedostot samalta tekijältä. Kolme kiinteähintaista pakettia bändeille ja pienille brändeille.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;900&display=swap" rel="stylesheet">
+<style>
+/* Astrodite.fi-tyylinen tumma ulkoasu, keltainen korostusväri (sama kuin yourbandshirtz.fi). Vaihda sävyt tästä. */
+:root{
+  --bg:#111214;
+  --deep:#0a0b0c;
+  --surface:#1a1c1f;
+  --line:#2c3035;
+  --text:#e9ecee;
+  --muted:#9aa3a8;
+  --yellow:#ffd400;
+  --pink:#ff2d8f;
+  --on-yellow:#1a1500;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;font-family:Roboto,Arial,sans-serif;color:var(--text);background:var(--bg);line-height:1.6;font-size:17px}
+a{color:inherit}
+h1,h2,h3{font-weight:900;line-height:1.1;margin:0;color:#fff}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+
+.top{background:var(--deep);position:sticky;top:0;z-index:20;border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;min-height:60px}
+.logo{color:var(--yellow);font-weight:900;font-size:1.35rem;text-decoration:none}
+.logo .z{display:inline-block;vertical-align:middle;color:var(--pink);font-size:1.54em;line-height:1;transform:translateY(calc(-.17em + 1.5px)) rotate(-9deg);transform-origin:50% 50%;margin:0 2px}
+.nav{display:flex;gap:24px}
+.nav a{color:var(--muted);text-decoration:none;font-weight:500}
+.nav a:hover{color:var(--yellow)}
+.burger{display:none;background:none;border:1px solid var(--line);color:var(--text);font-size:1.3rem;line-height:1;padding:6px 10px;cursor:pointer;border-radius:8px}
+@media(max-width:720px){
+  .burger{display:block}
+  .nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--deep);flex-direction:column;gap:0;padding:6px 20px 16px;border-bottom:1px solid var(--line)}
+  .nav.open{display:flex}
+  .nav a{padding:12px 0;border-top:1px solid var(--line)}
+}
+
+.hero{background:radial-gradient(900px 380px at 85% 0%,rgba(255,212,0,.14),transparent 70%),var(--bg);border-bottom:1px solid var(--line)}
+.hero .wrap{padding-top:72px;padding-bottom:72px}
+.hero h1{font-size:clamp(2rem,5.2vw,3.7rem);max-width:17em}
+.hero p{font-size:1.2rem;max-width:34em;margin:20px 0 28px;color:var(--muted)}
+.btn{display:inline-block;font-weight:700;text-decoration:none;padding:13px 26px;border:2px solid var(--yellow);background:var(--yellow);color:var(--on-yellow);margin:0 10px 10px 0;font-size:1rem;cursor:pointer;font-family:inherit;border-radius:999px}
+.btn:hover{background:#ffe24d;border-color:#ffe24d}
+.btn.alt{background:transparent;color:var(--yellow)}
+.btn.alt:hover{background:rgba(255,212,0,.12)}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+
+section{padding:64px 0}
+h2{font-size:clamp(1.9rem,4.5vw,2.8rem);margin-bottom:12px}
+.lead{max-width:38em;margin:0 0 36px;color:var(--muted)}
+
+.pkgs{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:start}
+@media(max-width:860px){.pkgs{grid-template-columns:1fr}}
+.pkg{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:26px 24px}
+.pkg h3{font-size:1.7rem}
+.pkg .for{margin:6px 0 14px;font-size:.95rem;color:var(--muted)}
+.price{font-size:2.8rem;font-weight:900;line-height:1;color:var(--yellow)}
+.pkg ul{padding-left:20px;margin:18px 0 0}
+.pkg li{margin-bottom:6px}
+.pkg li::marker{color:var(--yellow)}
+.pkg li.pink{color:var(--pink);font-weight:700}
+.pkg li.pink::marker{color:var(--pink)}
+.pkg.plus{border:2px solid var(--yellow);background:#221e0a;transform:translateY(-12px)}
+@media(max-width:860px){.pkg.plus{transform:none}}
+.tag{display:inline-block;background:var(--yellow);color:var(--on-yellow);font-weight:700;padding:3px 12px;margin-bottom:10px;font-size:.85rem;border-radius:999px}
+.extras{margin-top:44px;border-top:1px solid var(--line);padding-top:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 32px}
+.extras p{margin:0;color:var(--muted)}
+.extras strong{font-weight:900;color:var(--text)}
+
+.info{background:none;border:0;padding:0;font:inherit;color:var(--yellow);text-decoration:underline;cursor:pointer;text-align:left}
+.info:hover{color:#ffe24d}
+dialog{max-width:560px;width:calc(100% - 32px);background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:14px;padding:26px 24px}
+dialog::backdrop{background:rgba(0,0,0,.72)}
+dialog h3{font-size:1.5rem;margin-bottom:14px}
+dialog ul{padding-left:20px;margin:0 0 20px}
+dialog li{margin-bottom:10px}
+dialog li::marker{color:var(--yellow)}
+dialog .btn{margin:0}
+dialog p{margin:0 0 20px}
+#audio-dialog{max-width:720px}
+.tbl{overflow-x:auto;margin-bottom:20px}
+.tbl table{width:100%;border-collapse:collapse;min-width:520px;font-size:.95rem}
+.tbl th,.tbl td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl thead th{color:var(--yellow);font-weight:900}
+.tbl tbody th{font-weight:900;color:var(--text);white-space:nowrap}
+.tbl td{color:var(--muted)}
+.cover-sec{border-top:1px solid var(--line)}
+.cover{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+@media(max-width:860px){.cover{grid-template-columns:1fr;gap:24px}}
+.cover .lead{margin-bottom:24px}
+.cover-list{list-style:none;margin:0;padding:0;border-left:4px solid var(--yellow);padding-left:24px;display:grid;gap:18px;color:var(--muted)}
+.cover-list b{display:block;font-weight:900;color:var(--text);margin-bottom:2px}
+.steps-sec{background:var(--deep);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:28px}
+.steps li{counter-increment:s;border-top:2px solid var(--yellow);padding-top:14px;color:var(--muted)}
+.steps li::before{content:counter(s);display:block;font-weight:900;font-size:2.2rem;color:var(--yellow);line-height:1}
+.steps a{color:var(--yellow)}
+.steps b{display:block;font-weight:900;margin:6px 0 4px;color:var(--text)}
+
+.refs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:24px}
+.ref{display:block;text-decoration:none;border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:22px}
+.ref:hover{border-color:var(--yellow)}
+.ref h3{font-size:1.4rem;margin-bottom:6px}
+.ref p{color:var(--muted);margin:0 0 10px}
+.ref .url{font-weight:500;color:var(--yellow);text-decoration:underline}
+.note{margin-top:20px;font-size:.95rem;color:var(--muted)}
+
+.form-sec{background:var(--deep);border-top:1px solid var(--line)}
+form{max-width:620px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:28px}
+form .flogo{font-weight:900;font-size:1.3rem;margin-bottom:16px;color:var(--yellow)}
+label{display:block;font-weight:700;margin:16px 0 6px}
+input,select,textarea{width:100%;font:inherit;padding:11px 12px;border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:8px}
+input:focus,select:focus,textarea:focus{border-color:var(--yellow)}
+textarea{min-height:120px;resize:vertical}
+form .btn{margin-top:22px}
+.hp{position:absolute;left:-9999px}
+
+footer{background:var(--deep);border-top:1px solid var(--line);color:var(--muted);padding:34px 0;font-size:.95rem}
+footer a{color:var(--yellow)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Yourbandshirtz.fi">Yourbandshirt<span class="z">z</span>.fi</a>
+    <button class="burger" id="burger" aria-label="Avaa valikko" aria-expanded="false" aria-controls="nav">☰</button>
+    <nav class="nav" id="nav">
+      <a href="index.html#products">Paidat</a>
+      <a href="#paketit">Paketit</a>
+      <a href="#kansisuunnittelu">Kansisuunnittelu</a>
+      <a href="#referenssit">Referenssit</a>
+      <a href="#tarjous">Pyydä tarjous</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="hero">
+  <div class="wrap">
+    <h1>Bändin brändi kerralla kuntoon: nettisivut, merch ja ulkoasu nyt samasta paikasta!</h1>
+    <p>Kattavat paketit aloittelevan tai jo kokeneemmankin bändin tarpeisiin: kiinteällä hinnalla, nopeasti ja laadukkaasti!</p>
+    <a class="btn" href="#tarjous">Pyydä tarjous</a>
+    <a class="btn alt" href="#paketit">Katso paketit</a>
+  </div>
+</div>
+
+<section id="paketit">
+  <div class="wrap">
+    <h2>Kolme pakettia</h2>
+    <p class="lead">Hinnat sisältävät arvonlisäveron. Voit aloittaa pienestä ja lisätä enemmän bändisi tarpeiden mukaan.</p>
+    <div class="pkgs">
+      <article class="pkg">
+        <h3>Start</h3>
+        <p class="for">Bändille, jolla on musiikkia mutta ei sivua.</p>
+        <div class="price">299 €</div>
+        <ul>
+          <li>Yhden sivun bändisivu omalla ulkoasulla</li>
+          <li>Esittely, somelinkit ja yhteydenotto</li>
+          <li><button type="button" class="info" data-dialog="audio-dialog">Soitin ja aaltomuoto, enintään 5 kappaletta (MP3)</button></li>
+          <li>Linkki parempilaatuiseen versioon (Bandcamp tai SoundCloud)</li>
+          <li><button type="button" class="info" data-dialog="gig-dialog">Keikkakalenteri: keikat ja sisältö päivitetään pyynnöstä</button><br>(ylläpito 29 €/kk tai 20 €/päivitys)</li>
+          <li><button type="button" class="info" data-dialog="domain-dialog">Toimii puhelimella, domain (esim. omabandi.fi) ja julkaisu hoidettuna</button></li>
+          <li>2 korjauskierrosta</li>
+        </ul>
+      </article>
+      <article class="pkg plus">
+        <span class="tag">Suosituin</span>
+        <h3>Plus</h3>
+        <p class="for">Bändille, joka haluaa sivun ja paidat kerralla.</p>
+        <div class="price">599 €</div>
+        <ul>
+          <li>Kaikki Startista</li>
+          <li><button type="button" class="info" data-dialog="audio-dialog">Enintään 10 kappaletta, aaltomuodot valmiiksi laskettuina</button></li>
+          <li>Keikkakalenteri Google Sheets -taulukossa: päivität keikat itse</li>
+          <li><button type="button" class="info" data-dialog="shirt-dialog">2 paitamallia mockupeineen</button></li>
+          <li>Painovalmiit tiedostot</li>
+          <li>Merch-osio sivulle ja linkki paitatilaukseen</li>
+          <li class="pink">Paidat tilataan erikseen hintalistan mukaan</li>
+          <li>100 € alennus sivusta, kun tilaat vähintään 50 paitaa</li>
+          <li>2 korjauskierrosta</li>
+        </ul>
+      </article>
+      <article class="pkg">
+        <h3>Pro</h3>
+        <p class="for">Bändille, jolla on julkaisu tai kiertue tulossa.</p>
+        <div class="price">899 €</div>
+        <ul>
+          <li>Kaikki Plussasta</li>
+          <li><button type="button" class="info" data-dialog="audio-dialog">Enintään 15 kappaletta</button></li>
+          <li>Sähköpostimainos tai uutiskirjepohja</li>
+          <li><button type="button" class="info" data-dialog="some-dialog">Somepaketti: 5 julkaisukuvaa</button></li>
+          <li>Lisäsivu, esimerkiksi lehdistökortti</li>
+          <li>100 € alennus sivusta, kun tilaat vähintään 50 paitaa</li>
+          <li>3 korjauskierrosta</li>
+        </ul>
+      </article>
+    </div>
+    <div class="extras">
+      <p><strong>Lisäkappalesivu tai uusi paitamalli</strong><br>49–79 €</p>
+      <p><strong>Ylläpito</strong><br>29 €/kk tai 20 €/päivitys: keikat ja sisältö päivitetään puolestasi pyynnöstä</p>
+      <p><strong>Paitatilauksen yhteydessä</strong><br>100 € alennus sivusta, kun tilaat vähintään 50 paitaa</p>
+      <p><strong>Toimitus</strong><br>Ilmainen toimitus kaikille merch-tuotteille</p>
+    </div>
+  </div>
+</section>
+
+<section class="cover-sec" id="kansisuunnittelu">
+  <div class="wrap cover">
+    <div>
+      <h2>Kansisuunnittelu</h2>
+      <p class="lead">Bändin levyn kannen suunnittelu digitaalista julkaisua tai painettua levyä varten. Kansi, sivu ja paidat voivat jatkaa samaa ilmettä.</p>
+      <a class="btn" href="#tarjous">Kysy hintaa</a>
+    </div>
+    <ul class="cover-list">
+      <li><b>Digijulkaisu</b>Kansi streaming-palveluihin ja Bandcampiin oikeassa koossa ja tiedostomuodossa.</li>
+      <li><b>Levyn julkaisu</b>Painovalmiit tiedostot levyn tai vinyylin kanteen painotalon vaatimusten mukaan.</li>
+      <li><b>Hinta</b>Hinta sovitaan työn laajuuden mukaan. Kysy hintaa, niin saat tarjouksen.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="steps-sec">
+  <div class="wrap">
+    <h2>Näin se etenee</h2>
+    <ol class="steps">
+      <li><b>Kerro, mitä tarvitset</b>Täytä tarjouspyyntö, ja saat vastauksen yleensä seuraavana arkipäivänä.</li>
+      <li><b>Toimita materiaalit</b>Logo, kappaleet, kuvat, tekstit ja somelinkit.</li>
+      <li><b>Saat ensimmäisen version</b>Noin 7–10 arkipäivää materiaalien saamisesta.</li>
+      <li><b>Korjataan ja julkaistaan</b>Korjauskierrosten jälkeen sivu julkaistaan. Tilaa haluamasi paidat <a href="index.html#products">pääsivulta</a> (Plus ja Pro paketti). Ilmainen toimitus kaikille merch-tuotteille!</li>
+    </ol>
+  </div>
+</section>
+
+<section id="referenssit">
+  <div class="wrap">
+    <h2>Referenssit</h2>
+    <p class="lead">Tässä kaksi musiikkiaiheista sivua, jotka olemme toteuttaneet samoilla työkaluilla kuin yllä tarjottavat paketit. Paitareferenssit löytyvät etusivulta.</p>
+    <div class="refs">
+      <a class="ref" href="https://astrodite.fi" target="_blank" rel="noopener">
+        <h3>Astrodite</h3>
+        <p>Progressiivisen afrofusion -bändin albumijulkaisu.</p>
+        <span class="url">astrodite.fi</span>
+      </a>
+      <a class="ref" href="https://mixmender.com" target="_blank" rel="noopener">
+        <h3>MixMender</h3>
+        <p>Miksauksen ja masteroinnin työkalusivusto: miksauksen analyysi ja korjaus, masterointityylit ja referenssivertailu selaimessa.</p>
+        <span class="url">mixmender.com</span>
+      </a>
+      <a class="ref" href="index.html#references">
+        <h3>Valmiit paidat</h3>
+        <p>Bändeille painettuja paitoja ja logotiedostoja ennen ja jälkeen.</p>
+        <span class="url">Katso etusivulta</span>
+      </a>
+    </div>
+    <p class="note">Saat lisätietoa aiemmista töistä ja toteutustavoistamme pyynnöstä.</p>
+  </div>
+</section>
+
+<section class="form-sec" id="tarjous">
+  <div class="wrap">
+    <h2>Pyydä tarjous</h2>
+    <p class="lead">Kerro lyhyesti, mitä tarvitset. Saat tarjouksen sähköpostiin, eikä pyyntö sido mihinkään.</p>
+    <form name="bandisivu-tarjous" method="POST" data-netlify="true" netlify-honeypot="botfield">
+      <input type="hidden" name="form-name" value="bandisivu-tarjous">
+      <p class="hp"><label>Älä täytä: <input name="botfield"></label></p>
+      <div class="flogo">Yourbandshirtz.fi</div>
+      <label for="nimi">Nimi</label>
+      <input id="nimi" name="nimi" required autocomplete="name">
+      <label for="email">Sähköposti</label>
+      <input id="email" name="email" type="email" required autocomplete="email">
+      <label for="bandi">Bändin tai brändin nimi</label>
+      <input id="bandi" name="bandi" required>
+      <label for="paketti">Mikä paketti kiinnostaa?</label>
+      <select id="paketti" name="paketti">
+        <option>Start (299 €)</option>
+        <option selected>Plus (599 €)</option>
+        <option>Pro (899 €)</option>
+        <option>Kansisuunnittelu (kysy hintaa)</option>
+        <option>En tiedä vielä</option>
+      </select>
+      <label for="viesti">Mitä tarvitset ja milloin?</label>
+      <textarea id="viesti" name="viesti" placeholder="Esimerkiksi: albumin julkaisu keväällä, sivu ja 50 paitaa"></textarea>
+      <button class="btn" type="submit">Lähetä tarjouspyyntö</button>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>Yourbandshirtz.fi</div>
+    <div><a href="mailto:yourbandshirts@gmail.com">yourbandshirts@gmail.com</a> · <a href="https://instagram.com/yourbandshirtz" target="_blank" rel="noopener">@yourbandshirtz</a></div>
+  </div>
+</footer>
+
+<dialog id="some-dialog" aria-labelledby="some-title">
+  <h3 id="some-title">Somepaketti</h3>
+  <ul>
+    <li><b>5 valmista julkaisukuvaa</b> Instagramiin ja Facebookiin, tehtynä bändin ilmeellä, jotta ne sopivat yhteen sivun ja paitojen kanssa.</li>
+    <li><b>Käyttötarkoitukset:</b> esimerkiksi julkaisun tai levyn ilmoitus, keikkajuliste, paitojen mainos ja teaser-kuva. Aiheet sovitaan asiakkaan kanssa.</li>
+    <li><b>Koot:</b> tavallisesti neliö (1080 × 1080 px) tai pysty (1080 × 1350 px). Tarvittaessa Storyihin pysty 9:16.</li>
+    <li><b>Teksti ja sisältö:</b> asiakas toimittaa tekstit, päivämäärät ja kuvat, ja me teemme niistä kuvat.</li>
+    <li><b>Toimitus:</b> PNG- tai JPG-tiedostoina. Mukaan eivät kuulu julkaisu, ajastus tai somekanavien hoito.</li>
+    <li><b>Korjaukset:</b> Pron kolme korjauskierrosta koskevat myös somekuvia.</li>
+  </ul>
+  <button type="button" class="btn" id="some-close">Sulje</button>
+</dialog>
+
+<dialog id="audio-dialog" aria-labelledby="audio-title">
+  <h3 id="audio-title">Äänimuoto ja kappaleet paketeittain</h3>
+  <div class="tbl">
+    <table>
+      <thead><tr><th></th><th>Start</th><th>Plus</th><th>Pro</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Muoto</th><td>MP3 192 kbps</td><td>MP3 192 kbps</td><td>MP3 192 kbps</td></tr>
+        <tr><th scope="row">Kappaleita sivulla</th><td>enintään 5</td><td>enintään 10</td><td>enintään 15</td></tr>
+        <tr><th scope="row">Aaltomuoto</th><td>soittimen oma</td><td>valmiiksi lasketut aaltomuodot (lataus nopeampi)</td><td>valmiiksi lasketut aaltomuodot</td></tr>
+        <tr><th scope="row">Parempi laatu</th><td>linkki Bandcampiin tai SoundCloudiin</td><td>linkki Bandcampiin tai SoundCloudiin</td><td>linkki Bandcampiin tai SoundCloudiin</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <button type="button" class="btn">Sulje</button>
+</dialog>
+
+<dialog id="gig-dialog" aria-labelledby="gig-title">
+  <h3 id="gig-title">Keikkakalenterin päivitys</h3>
+  <p>Päivitys tehdään 2 arkipäivän kuluessa, joten ilmoitathan muutoksista ajoissa.</p>
+  <button type="button" class="btn">Sulje</button>
+</dialog>
+
+<dialog id="shirt-dialog" aria-labelledby="shirt-title">
+  <h3 id="shirt-title">2 paitamallia mockupeineen</h3>
+  <ul>
+    <li><b>2 paitamallia:</b> graafinen suunnittelu bändin logon ja ilmeen pohjalta.</li>
+    <li><b>Mockupit:</b> kuvat, joissa malli näkyy paidalla. Voit käyttää niitä sivulla, somessa ja tilauksen pohjana.</li>
+    <li><b>Painovalmiit tiedostot:</b> tiedostot, jotka voi lähettää suoraan painoon.</li>
+    <li><b>Fyysiset paidat eivät sisälly hintaan:</b> paidat tilataan erikseen hintalistan mukaan.</li>
+  </ul>
+  <button type="button" class="btn">Sulje</button>
+</dialog>
+
+<dialog id="domain-dialog" aria-labelledby="domain-title">
+  <h3 id="domain-title">Domain ja julkaisu</h3>
+  <ul>
+    <li><b>Käyttöönotto ja julkaisu hoidettuna:</b> yhdistämme domainin sivuun ja julkaisemme sivun.</li>
+    <li><b>Domain asiakkaan nimiin:</b> bändi ostaa domainin itse domain-välittäjältä ja maksaa sen suoraan välittäjälle.</li>
+    <li><b>Hinta:</b> .fi-domain maksaa noin 12–15 €/vuosi, ja hinta vaihtelee välittäjän mukaan. Domainin hinta ei sisälly pakettiin.</li>
+    <li><b>Uusiminen:</b> bändi uusii domainin itse. Suositellaan automaattista uusimista ja pidempää jaksoa, esimerkiksi 3 vuotta.</li>
+  </ul>
+  <button type="button" class="btn">Sulje</button>
+</dialog>
+
+<script>
+(function(){
+  var b=document.getElementById('burger'),n=document.getElementById('nav');
+  b.addEventListener('click',function(){
+    var o=n.classList.toggle('open');
+    b.setAttribute('aria-expanded',o?'true':'false');
+  });
+  n.addEventListener('click',function(e){
+    if(e.target.tagName==='A'){n.classList.remove('open');b.setAttribute('aria-expanded','false');}
+  });
+  document.querySelectorAll('[data-dialog]').forEach(function(btn){
+    var d=document.getElementById(btn.getAttribute('data-dialog'));
+    btn.addEventListener('click',function(){ if(d.showModal){d.showModal();}else{d.setAttribute('open','');} });
+    d.addEventListener('click',function(e){ if(e.target===d){d.close();} });
+    var c=d.querySelector('.btn');
+    if(c){c.addEventListener('click',function(){d.close();});}
+  });
+})();
+</script>
+</body>
+</html>
