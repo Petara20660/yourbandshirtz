@@ -1,0 +1,7 @@
+allowed_roots = ["/Users", "/Volumes"]
+log_path = "~/.offline-ai/logs/file-operations.jsonl"
+llm_model = "~/.offline-ai/models/qwen2.5-1.5b-instruct-q4_k_m.gguf"
+whisper_model = "~/.offline-ai/models/ggml-base.bin"
+whisper_binary = "/usr/local/bin/whisper-cli"
+ffmpeg_binary = "/usr/local/bin/ffmpeg"
+image_model = "~/.offline-ai/models/sd-turbo"
