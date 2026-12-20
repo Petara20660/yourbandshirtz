@@ -1,8 +1,12 @@
 # Offline AI -avustaja
 
-Kevyt paikallinen komentorivityökalu macOS Intel -koneeseen. Ydin käyttää vain Pythonin vakiokirjastoa. Tekstin generointi, PDF-luku ja kuvagenerointi ovat erillisiä valinnaisia moduuleja.
+Kevyt paikallinen komentorivi- ja työpöytätyökalu macOS Intel -koneeseen. Ydin käyttää vain Pythonin vakiokirjastoa. Tekstin generointi, PDF-luku ja kuvagenerointi ovat erillisiä valinnaisia moduuleja.
 
 Katso suoritetut tarkistukset ja varmistamattomat kohdat tiedostosta [VERIFICATION.md](VERIFICATION.md).
+
+## Tuplaklikattava Mac-versio
+
+Graafinen työpöytäikkuna ja ikonillinen `.app`-käynnistin on kuvattu tiedostossa [desktop/README.md](desktop/README.md). Rakenna paketti Macilla komennolla `bash desktop/build_macos_app.sh` ja avaa sen jälkeen `dist/Offline AI.app` kaksoisklikkaamalla. Paketti tarvitsee edelleen Python-virtuaaliympäristön, config-tiedoston ja paikalliset mallit.
 
 ## Mitä MVP sisältää
 
@@ -15,6 +19,7 @@ Katso suoritetut tarkistukset ja varmistamattomat kohdat tiedostosta [VERIFICATI
 | Puheen litterointi | Paikallinen `whisper-cli` ja `ffmpeg` | Noin 0,5–1 Gt base-mallilla | Toteutettu, ääni varmistettava Macilla |
 | Kuvagenerointi | Valinnainen Diffusers ja SD Turbo CPU:lla | Noin 6–10 Gt vapaata RAM-muistia | Kokeellinen, ei oletuksena asennettu |
 | Tiedostojen järjestely | Pythonin vakiokirjasto, SHA-256 ja JSONL-loki | Vähäinen | Toteutettu ja testattu |
+| Työpöytäkäyttöliittymä | Tkinter, taustaprosessit ja macOS `.app` | Vähäinen | Toteutettu, Mac-build varmistettava |
 
 Muistiarviot eivät ole takuita. Mid 2012 -MacBook Pro:n Intel Core i7 on nykyisiä AI-suorittimia paljon hitaampi. GT 650M- ja Intel HD 4000 -näytönohjaimia ei käytetä, koska nykyiset macOS:n AI-kirjastot eivät tue niitä.
 
@@ -30,7 +35,10 @@ offline-ai/
 │   ├── rag.py          # Indeksointi, FTS5-haku ja lähdeviittaukset
 │   ├── transcribe.py   # ffmpeg + whisper.cpp -sovitin
 │   ├── image.py        # Kokeellinen paikallinen Diffusers-sovitin
-│   └── organizer.py    # Suunnitelma, vahvistus, loki ja palautus
+│   ├── organizer.py    # Suunnitelma, vahvistus, loki ja palautus
+│   ├── desktop.py      # Graafinen Tkinter-ikkuna
+│   └── desktop_controller.py  # Taustaprosessit ja peruutus
+├── desktop/            # .app-build, käynnistin, Info.plist ja kuvake
 ├── tests/              # Pythonin vakiokirjaston unittest-testit
 ├── models/README.md    # Mallit, lataaminen ja muistiarviot
 └── offline-ai.example.toml
@@ -211,6 +219,8 @@ Testit kattavat muun muassa:
 - LLM-, litterointi- ja kuvasovittimien paikalliset rajapinnat vale-sovittimilla
 - komentorivien `init`, `plan`, `doctor` ja virhekoodit
 - RAG:n ja tiedosto-operaatioiden suorittamisen estetyillä socket-yhteyksillä
+- työpöytäohjaimen erilliset prosessit, vahvistukset, palautuksen ja prosessiryhmän peruutuksen
+- `.app`-käynnistimen, Info.plist-tiedoston, iconset-koon ja PNG-kuvakkeen staattisen rakenteen
 
 Vale-sovittimet eivät todista oikean mallin laatua, nopeutta tai macOS Intel -yhteensopivuutta. Ne testaavat sovelluksen kutsujen ja tiedostojen käsittelyn logiikan.
 
@@ -223,6 +233,7 @@ Vale-sovittimet eivät todista oikean mallin laatua, nopeutta tai macOS Intel -y
 5. Valinnainen kuvakoe tuottaa uuden PNG-tiedoston 256×256-koolla; epäonnistuminen merkitään tunnetuksi rajoitukseksi eikä ohitetta.
 6. Kahdella harmittomalla testitiedostolla `plan` ei muuta tiivisteitä, väärä vahvistus ei siirrä mitään ja `apply` + `rollback` palauttaa alkuperäiset SHA-256-tiivisteet.
 7. Testeissä ei tehdä verkkokutsuja, eikä sovelluksen käyttö lataa malleja automaattisesti.
+8. `bash desktop/build_macos_app.sh` tuottaa Macilla `dist/Offline AI.app`-paketin, jonka kaksoisklikkaus avaa graafisen ikkunan ilman Terminal-ikkunaa. Jokainen välilehti ja Peruuta-painike testataan.
 
 ## Tunnetut rajoitukset ja seuraavat vaiheet
 
@@ -231,4 +242,5 @@ Vale-sovittimet eivät todista oikean mallin laatua, nopeutta tai macOS Intel -y
 - FTS5 ei ymmärrä suomen kielen taivutusta yhtä hyvin kuin kielikohtainen tai semanttinen haku.
 - PDF-tiedostojen tekstin laatu riippuu dokumentista; skannatut kuvat vaativat erillisen OCR-moduulin.
 - Kuvagenerointi on kokeellinen eikä sitä ole varmistettu Mid 2012 -laitteistolla.
-- Seuraavina vaiheina ovat valinnainen semanttinen vektorihaku, OCR, parempi suomenkielinen malli ja graafinen käyttöliittymä.
+- Graafinen `.app`-paketti on rakennettava ja testattava Macilla. Julkinen jakelu vaatii erillisen Apple Developer -allekirjoituksen ja notarisointia.
+- Seuraavina vaiheina ovat valinnainen semanttinen vektorihaku, OCR, parempi suomenkielinen malli ja työpöytäkäyttöliittymän laajentaminen.

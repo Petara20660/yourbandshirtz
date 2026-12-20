@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "offline-ai-assistant"
-version = "0.1.0"
+version = "0.2.0"
 description = "Kevyt paikallinen offline-AI-avustaja ja turvallinen tiedostojen järjestelijä"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -24,6 +24,7 @@ image = [
 
 [project.scripts]
 offline-ai = "offline_ai.cli:main"
+offline-ai-desktop = "offline_ai.desktop:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
