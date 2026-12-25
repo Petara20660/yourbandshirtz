@@ -359,6 +359,74 @@
     .progress-legend span { display: inline-flex; align-items: center; gap: 0.35rem; }
     .legend-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--mint); }
     .legend-dot.cyan { background: var(--volt); }
+    .age-output .output-placeholder { min-height: 460px; }
+    .age-estimate { text-align: right; }
+    .age-estimate strong { display: block; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 2.5rem; line-height: 1; letter-spacing: -0.06em; }
+    .age-estimate span { display: block; margin-top: 0.45rem; color: #718096; font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.08em; }
+    .age-delta { margin: 0 0 1.25rem; color: #a7f3d0; font-size: 0.82rem; line-height: 1.65; }
+    .score-label { display: flex; justify-content: space-between; margin-bottom: 0.5rem; color: #94a3b8; font-size: 0.68rem; }
+    .score-track { height: 9px; overflow: hidden; border-radius: 999px; background: #1e293b; }
+    .score-track span { display: block; width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--mint), var(--volt)); box-shadow: 0 0 18px rgba(52, 211, 153, 0.25); transition: width 500ms ease; }
+    .age-factors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; margin-top: 1.25rem; }
+    .age-factor { padding: 0.8rem; border: 1px solid var(--line); border-radius: 0.75rem; background: rgba(11, 15, 23, 0.35); }
+    .age-factor-head { display: flex; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.35rem; }
+    .age-factor strong { color: #cbd5e1; font-size: 0.7rem; }
+    .age-factor-points { font-size: 0.68rem; font-weight: 700; }
+    .age-factor-points.positive { color: #6ee7b7; }
+    .age-factor-points.negative { color: #fcd34d; }
+    .age-factor p { margin: 0; color: #718096; font-size: 0.62rem; line-height: 1.55; }
+    .age-caveat { margin-top: 1.5rem; }
+    .ai-meal-section { padding-top: 0; }
+    .ai-meal-shell { padding: clamp(1.25rem, 3vw, 2rem); border-radius: 1.4rem; }
+    .ai-meal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 2rem; margin-bottom: 1.5rem; }
+    .ai-meal-head h2 { margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(1.5rem, 3vw, 2.1rem); letter-spacing: -0.04em; }
+    .ai-meal-head p { max-width: 680px; margin: 0.65rem 0 0; color: #8291a6; font-size: 0.78rem; line-height: 1.7; }
+    .privacy-badge { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.5rem 0.7rem; border: 1px solid rgba(52, 211, 153, 0.18); border-radius: 999px; color: #6ee7b7; font-size: 0.62rem; }
+    .ai-meal-form { display: grid; grid-template-columns: minmax(220px, 0.7fr) minmax(320px, 1.3fr); gap: 1rem; padding: 1.25rem; border: 1px solid var(--line); border-radius: 1rem; background: rgba(11, 15, 23, 0.35); }
+    .ai-exclusions { grid-column: 2; grid-row: 1 / 4; }
+    .exclusion-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.55rem; }
+    .check-chip { display: flex; align-items: center; gap: 0.5rem; min-height: 42px; padding: 0.65rem 0.75rem; border: 1px solid var(--line); border-radius: 0.7rem; color: #94a3b8; font-size: 0.68rem; cursor: pointer; }
+    .check-chip:has(input:checked) { border-color: rgba(52, 211, 153, 0.35); background: rgba(52, 211, 153, 0.06); color: #a7f3d0; }
+    .check-chip input, .consent-row input { accent-color: var(--mint); }
+    .consent-row { display: flex; align-items: flex-start; gap: 0.6rem; color: #8291a6; font-size: 0.68rem; line-height: 1.6; cursor: pointer; }
+    .consent-row input { flex: 0 0 auto; margin-top: 0.2rem; }
+    .ai-form-action { display: flex; align-items: center; gap: 0.75rem; }
+    .ai-form-action .button-primary { flex: 1; }
+    .button-primary:disabled, .button-secondary:disabled { opacity: 0.45; cursor: not-allowed; transform: none; box-shadow: none; }
+    .ai-status { margin: 1rem 0 0; padding: 0.8rem 1rem; border: 1px solid var(--line); border-radius: 0.75rem; color: #94a3b8; font-size: 0.72rem; line-height: 1.65; }
+    .ai-status.error { border-color: rgba(248, 113, 113, 0.25); background: rgba(248, 113, 113, 0.05); color: #fca5a5; }
+    .ai-status.success { border-color: rgba(52, 211, 153, 0.22); background: rgba(52, 211, 153, 0.05); color: #a7f3d0; }
+    .ai-meal-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.25rem; }
+    .ai-meal-grid .ai-meal-note { grid-column: 1 / -1; }
+    .ai-day-card { padding: 1.25rem; border: 1px solid var(--line); border-radius: 1rem; background: linear-gradient(145deg, rgba(20, 31, 47, 0.72), rgba(13, 20, 31, 0.55)); }
+    .ai-day-card h3 { margin: 0 0 1rem; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1rem; }
+    .ai-meal-list { display: grid; gap: 0.75rem; }
+    .ai-meal { padding-top: 0.75rem; border-top: 1px solid var(--line); }
+    .ai-meal-type { color: #6ee7b7; font-size: 0.58rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; }
+    .ai-meal h4 { margin: 0.3rem 0; color: #dbe7f5; font-size: 0.78rem; line-height: 1.5; }
+    .ai-meal p { margin: 0; color: #718096; font-size: 0.66rem; line-height: 1.6; }
+    .ai-meal-meta { display: block; margin-top: 0.4rem; color: #7dd3fc; font-size: 0.6rem; }
+    .ai-meal-note { margin: 1rem 0 0; color: #718096; font-size: 0.68rem; line-height: 1.7; }
+    .ai-meal-cta { width: 100%; margin-top: 1rem; }
+    .custom-goals-panel { margin-top: 1.25rem; padding: 1.5rem; border-radius: 1.2rem; }
+    .custom-goals-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+    .custom-goals-head h3 { margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.1rem; }
+    .custom-goals-head p { max-width: 680px; margin: 0.45rem 0 0; color: #718096; font-size: 0.7rem; line-height: 1.65; }
+    .custom-goal-count { flex: 0 0 auto; color: #6ee7b7; font-size: 0.66rem; }
+    .custom-goal-form { display: grid; grid-template-columns: minmax(240px, 1fr) 150px auto auto; align-items: end; gap: 0.75rem; }
+    .custom-goal-form .button-primary, .custom-goal-form .button-ghost { min-height: 46px; padding: 0.7rem 1rem; font-size: 0.72rem; }
+    .custom-goal-list { display: grid; gap: 0.6rem; margin-top: 1rem; }
+    .custom-goal-item { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0.8rem; padding: 0.85rem; border: 1px solid var(--line); border-radius: 0.8rem; background: rgba(11, 15, 23, 0.35); }
+    .custom-goal-item.is-done { border-color: rgba(52, 211, 153, 0.22); background: rgba(52, 211, 153, 0.04); }
+    .custom-goal-item > input { width: 17px; height: 17px; accent-color: var(--mint); cursor: pointer; }
+    .goal-day-badge { display: inline-block; margin-bottom: 0.3rem; color: #7dd3fc; font-size: 0.56rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+    .custom-goal-content p { margin: 0; color: #cbd5e1; font-size: 0.74rem; line-height: 1.55; overflow-wrap: anywhere; }
+    .custom-goal-item.is-done .custom-goal-content p { color: #718096; text-decoration: line-through; }
+    .custom-goal-actions { display: flex; gap: 0.4rem; }
+    .icon-button { padding: 0.45rem 0.6rem; border: 1px solid var(--line); border-radius: 0.55rem; background: transparent; color: #94a3b8; font-size: 0.62rem; cursor: pointer; }
+    .icon-button:hover { border-color: rgba(56, 189, 248, 0.35); color: #e8eef7; }
+    .icon-button.danger:hover { border-color: rgba(248, 113, 113, 0.35); color: #fca5a5; }
+    .empty-state { padding: 1.25rem; border: 1px dashed rgba(148, 163, 184, 0.18); border-radius: 0.8rem; color: #64748b; font-size: 0.7rem; line-height: 1.6; text-align: center; }
     .site-footer { padding: 4rem 0 2rem; border-top: 1px solid var(--line); background: rgba(7, 11, 18, 0.7); }
     .footer-top { display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: start; padding-bottom: 2rem; }
     .footer-brand p { max-width: 480px; margin: 1rem 0 0; color: #718096; font-size: 0.78rem; line-height: 1.7; }
@@ -382,7 +450,8 @@
     @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
     @keyframes drift { to { transform: translate3d(3rem, 2rem, 0) scale(1.08); } }
     @media (max-width: 1080px) {
-      .desktop-nav { gap: 1rem; }
+      .desktop-nav { display: none; }
+      .menu-button { display: inline-flex; }
       .nav-link { font-size: 0.76rem; }
       .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(360px, 0.85fr); }
       .card-grid, .tech-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -405,6 +474,12 @@
       .subsection-copy { text-align: left; }
       .pro-panel { grid-template-columns: 1fr; }
       .pro-action { width: min(320px, 100%); }
+      .ai-meal-head { flex-direction: column; gap: 0.8rem; }
+      .ai-meal-form { grid-template-columns: 1fr; }
+      .ai-exclusions { grid-column: 1; grid-row: auto; }
+      .ai-meal-grid { grid-template-columns: 1fr; }
+      .custom-goal-form { grid-template-columns: minmax(0, 1fr) 150px; }
+      .custom-goal-form .button-primary, .custom-goal-form .button-ghost { width: 100%; }
     }
     @media (max-width: 620px) {
       .section-shell, .nav-shell, .mobile-menu { width: min(100% - 1.25rem, 1200px); }
@@ -439,6 +514,14 @@
       .pro-copy { flex-direction: column; }
       .footer-top, .footer-bottom { grid-template-columns: 1fr; flex-direction: column; }
       .ai-note { align-items: flex-start; flex-direction: column; }
+      .age-factors, .exclusion-grid { grid-template-columns: 1fr; }
+      .age-estimate { text-align: left; }
+      .ai-form-action, .custom-goals-head { align-items: flex-start; flex-direction: column; }
+      .ai-form-action .button-primary { width: 100%; }
+      .custom-goal-form { grid-template-columns: 1fr; }
+      .custom-goal-item { grid-template-columns: auto minmax(0, 1fr); }
+      .custom-goal-actions { grid-column: 2; }
+      .custom-goals-panel, .ai-meal-shell { padding: 1.1rem; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -491,6 +574,7 @@
         <a class="nav-link" href="#science">Tietopankki</a>
         <a class="nav-link" href="#exercise">Harjoitukset</a>
         <a class="nav-link" href="#nutrition">Ravinto &amp; teknologia</a>
+        <a class="nav-link" href="#biological-age">Hyvinvointi-ikä</a>
         <a class="nav-link" href="#calendar">Pro-kalenteri</a>
         <a class="nav-cta" href="#planner">Oma suunnitelma <svg class="icon" style="width:.9rem;height:.9rem" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
       </div>
@@ -501,6 +585,7 @@
       <a href="#exercise">Longevity-harjoitukset <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
       <a href="#nutrition">Ravinto &amp; teknologia <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
       <a href="#planner">Ravintosuunnittelija <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+      <a href="#biological-age">Hyvinvointi-ikälaskuri <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
       <a href="#calendar">InfiCurrent Pro <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
     </div>
   </header>
@@ -656,7 +741,7 @@
         <div class="section-heading reveal">
           <span class="eyebrow">Interaktiivinen / Ravintosuunnittelija</span>
           <h2 class="section-title">Oma päivittäinen <span class="text-gradient">suuntaviiva.</span></h2>
-          <p class="section-copy">Saat suuntaa antavan energia- ja makroravinnearvion sekä ruoka- ja ravintolisäsuunnitelman. Laskenta tapahtuu suoraan laitteessasi – tietojasi ei lähetetä minnekään.</p>
+          <p class="section-copy">Saat suuntaa antavan energia- ja makroravinnearvion sekä ruoka- ja ravintolisäsuunnitelman. Peruslaskenta tapahtuu laitteellasi. Tietoja lähetetään vain, jos erikseen pyydät tekoälyruokalistan ja annat siihen suostumuksen.</p>
         </div>
         <div class="planner-layout">
           <form class="planner-form glass reveal" id="nutrition-form">
@@ -678,7 +763,7 @@
             </div>
             <div class="form-error" id="form-error" role="alert" hidden></div>
             <div class="form-footer"><button class="button-primary" type="submit">Laske suunnitelmani <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></button></div>
-            <p class="local-note"><svg class="icon" aria-hidden="true"><use href="#icon-shield"/></svg> 100 % paikallinen laskenta. Ei tiliä, ei tietojen tallennusta palvelimelle.</p>
+            <p class="local-note"><svg class="icon" aria-hidden="true"><use href="#icon-shield"/></svg> Laskenta on paikallinen. AI-ruokalista lähettää tiedot vain erillisellä suostumuksellasi.</p>
           </form>
           <div class="planner-output glass reveal delay-1" id="planner-output">
             <div class="output-placeholder" id="planner-placeholder"><div><div class="placeholder-icon"><svg class="icon" aria-hidden="true"><use href="#icon-flask"/></svg></div><h3>Suuntaviivat juuri sinulle</h3><p>Täytä tiedot ja valitse tavoite. Rakennamme sinulle päivittäisen energia-, proteiini-, rasva- ja hiilihydraattitavoitteen sekä käytännön ruokasuunnan.</p></div></div>
@@ -688,9 +773,79 @@
               <table class="macro-table"><thead><tr><th scope="col">Ravintoaine</th><th scope="col">Tavoite / päivä</th><th scope="col">Energia</th></tr></thead><tbody id="macro-body"></tbody></table>
               <h4 class="result-subtitle">Näin rakennat aterioista</h4><div class="food-grid" id="food-sources"></div>
               <h4 class="result-subtitle">Ravintolisäsuunnitelma – harkiten</h4><div class="protocol-list" id="supplement-protocol"></div>
+              <a class="button-primary ai-meal-cta" href="#ai-meal-planner"><svg class="icon" aria-hidden="true"><use href="#icon-spark"/></svg> Luo viikon ruokalista tekoälyllä</a>
               <p class="result-disclaimer">Arvio perustuu Mifflin–St Jeor -yhtälöön ja valitsemiisi kertoimiin. Se ei huomioi sairauksia, raskautta, imetystä, lääkityksiä tai yksilöllistä aineenvaihduntaa. Ravintolisät eivät korvaa monipuolista ruokavaliota.</p>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad" id="biological-age">
+      <div class="section-shell">
+        <div class="section-heading reveal">
+          <span class="eyebrow">Biologisen iän laskuri / Hyvinvointi-indeksi</span>
+          <h2 class="section-title">Mitä elämäntapasi kertovat <span class="text-gradient">ikääntymisestäsi?</span></h2>
+          <p class="section-copy">Vertaa kronologista ikääsi muutamaan keskeiseen elämäntapatekijään. Saat koulutuksellisen hyvinvointi-ikäarvion ja selityksen jokaiselle pisteelle – et diagnoosia tai lupausta todellisesta biologisesta iästä.</p>
+        </div>
+        <div class="planner-layout">
+          <form class="planner-form glass reveal" id="age-form">
+            <h3 class="panel-title"><span class="card-icon"><svg class="icon" aria-hidden="true"><use href="#icon-activity"/></svg></span> Arvioi nykyiset tapasi</h3>
+            <div class="form-grid">
+              <div class="field"><label class="field-label" for="chronological-age">Kronologinen ikä <span class="field-hint">vuotta</span></label><input class="field-input" id="chronological-age" type="number" min="18" max="100" value="40" required></div>
+              <div class="field"><label class="field-label" for="resting-heart-rate">Leposyke <span class="field-hint">bpm</span></label><input class="field-input" id="resting-heart-rate" type="number" min="35" max="140" value="65" required></div>
+              <div class="field"><label class="field-label" for="sleep-hours">Unen määrä <span class="field-hint">h / yö</span></label><input class="field-input" id="sleep-hours" type="number" min="3" max="12" step="0.5" value="7.5" required></div>
+              <div class="field"><label class="field-label" for="exercise-minutes">Kohtuukuormitteinen liikunta <span class="field-hint">min / vko</span></label><input class="field-input" id="exercise-minutes" type="number" min="0" max="600" step="15" value="180" required></div>
+              <div class="field"><label class="field-label" for="plant-servings">Kasvikset, hedelmät ja marjat</label><select class="field-input" id="plant-servings"><option value="1">Alle 2 annosta päivässä</option><option value="3">2–3 annosta päivässä</option><option value="5" selected>4–5 annosta päivässä</option><option value="7">Vähintään 6 annosta päivässä</option></select></div>
+              <div class="field"><label class="field-label" for="smoking-status">Tupakointi</label><select class="field-input" id="smoking-status"><option value="never" selected>En tupakoi</option><option value="former">Olen lopettanut</option><option value="current">Tupakoin nykyisin</option></select></div>
+              <div class="field full"><label class="field-label" for="stress-level">Koettu stressi viime aikoina</label><select class="field-input" id="stress-level"><option value="low">Vähäistä ja hallittavaa</option><option value="moderate" selected>Ajoittain kuormittavaa</option><option value="high">Jatkuvaa tai erittäin kuormittavaa</option></select></div>
+            </div>
+            <div class="form-error" id="age-form-error" role="alert" hidden></div>
+            <div class="form-footer"><button class="button-primary" type="submit">Laske hyvinvointi-ikäarvio <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></button></div>
+            <p class="local-note"><svg class="icon" aria-hidden="true"><use href="#icon-shield"/></svg> Laskenta tehdään laitteellasi. Vastauksia ei tallenneta eikä lähetetä.</p>
+          </form>
+          <div class="planner-output age-output glass reveal delay-1">
+            <div class="output-placeholder" id="age-placeholder"><div><div class="placeholder-icon"><svg class="icon" aria-hidden="true"><use href="#icon-cell"/></svg></div><h3>Elämäntapojen peili</h3><p>Täytä seitsemän kohtaa. Näet hyvinvointi-indeksin, varovaisen ikäarvion ja sen, mitkä tekijät vaikuttavat tulokseen eniten.</p></div></div>
+            <div id="age-results" aria-live="polite" hidden>
+              <div class="result-head">
+                <div><span class="result-kicker">Koulutuksellinen arvio</span><h3 id="age-result-title" tabindex="-1">Sinun hyvinvointi-ikäarviosi</h3></div>
+                <div class="age-estimate"><strong class="text-gradient" id="age-estimate">–</strong><span>vuotta</span></div>
+              </div>
+              <p class="age-delta" id="age-delta"></p>
+              <div class="score-label"><span>Hyvinvointi-indeksi</span><strong id="age-score">– / 100</strong></div>
+              <div class="score-track" role="img" id="age-score-track" aria-label="Hyvinvointi-indeksi"><span id="age-score-bar"></span></div>
+              <div class="age-factors" id="age-factors"></div>
+              <p class="result-disclaimer">Malli on yksinkertainen ja läpinäkyvä elämäntapa-indeksi, ei validoitu biologisen iän mittaus. Leposyke ja unentarve ovat yksilöllisiä. Tulosta ei pidä käyttää diagnoosiin, hoitopäätöksiin tai sairauksien riskin arviointiin.</p>
+            </div>
+          </div>
+        </div>
+        <div class="science-note age-caveat reveal"><svg class="icon" aria-hidden="true"><use href="#icon-info"/></svg><div><strong>Tärkeä tulkinta:</strong> biologisen iän arviointiin on olemassa monia eri menetelmiä, eikä yksikään elämäntapakysely yksinään kerro solujesi todellista ikää. Käytä tulosta keskustelun avaajana ja valitse yksi pieni, kestävä muutos.</div></div>
+      </div>
+    </section>
+
+    <section class="section-pad ai-meal-section" id="ai-meal-planner" hidden>
+      <div class="section-shell">
+        <div class="ai-meal-shell glass reveal">
+          <div class="ai-meal-head">
+            <div><span class="eyebrow">Mistral AI / Viikkoruokalista</span><h2>Seitsemän päivää, yksi selkeä ehdotus.</h2><p>Tekoäly muodostaa ruokalistan juuri laskemiesi energia- ja makrotavoitteiden pohjalta. Valitse ruokavalio ja mahdolliset poissulut, anna sitten nimenomainen suostumus tietojen lähettämiselle.</p></div>
+            <span class="privacy-badge"><svg class="icon" aria-hidden="true"><use href="#icon-shield"/></svg> Ei nimeä tai yhteystietoja</span>
+          </div>
+          <form class="ai-meal-form" id="ai-meal-form">
+            <div class="field"><label class="field-label" for="ai-diet">Ruokavalio</label><select class="field-input" id="ai-diet" required><option value="balanced">Monipuolinen sekasyöjä</option><option value="vegetarian">Kasvisruokavalio</option><option value="vegan">Vegaaninen ruokavalio</option></select></div>
+            <label class="consent-row"><input id="ai-meal-consent" type="checkbox" required><span>Ymmärrän, että ikäni, pituuteni, painoni, sukupuolivalintani, aktiivisuustasoni, tavoitteeni sekä lasketut energia- ja makroarvot, valitsemani ruokavalio ja poissulut lähetetään palvelimellemme ja edelleen Mistralille tämän ruokalistan luomista varten. En lähetä nimeäni tai yhteystietojani.</span></label>
+            <div class="ai-form-action"><button class="button-primary" id="ai-meal-submit" type="submit"><svg class="icon" aria-hidden="true"><use href="#icon-spark"/></svg><span id="ai-meal-submit-label">Luo viikon ruokalista</span></button></div>
+            <fieldset class="field ai-exclusions" style="border:0;padding:0;margin:0"><legend class="field-label">Poissulje ruoka-aineita <span class="field-hint">valinnainen</span></legend><div class="exclusion-grid">
+              <label class="check-chip"><input type="checkbox" name="exclusions" value="nuts"> Pähkinät</label>
+              <label class="check-chip"><input type="checkbox" name="exclusions" value="gluten"> Gluteeni</label>
+              <label class="check-chip"><input type="checkbox" name="exclusions" value="lactose"> Laktoosi</label>
+              <label class="check-chip"><input type="checkbox" name="exclusions" value="fish"> Kala</label>
+              <label class="check-chip"><input type="checkbox" name="exclusions" value="soy"> Soija</label>
+              <label class="check-chip"><input type="checkbox" name="exclusions" value="eggs"> Kananmuna</label>
+            </div></fieldset>
+          </form>
+          <div class="ai-status" id="ai-meal-status" role="status" aria-live="polite">Laske ravintosuunnitelma ensin. Sen jälkeen voit luoda siihen perustuvan ruokalistan.</div>
+          <div class="ai-meal-grid" id="ai-meal-results" aria-live="polite"></div>
+          <p class="ai-meal-note">Tekoälyn tuottama lista on yleinen ehdotus, ei ravitsemusterapeutin laatima hoitosuunnitelma. Tarkista aina ainesosat ja allergiat itse. Erityisruokavaliot, sairaudet, raskaus ja lääkitykset edellyttävät ammattilaisen arviota. API-avain pysyy palvelimella, eikä sovellus tallenna ruokalistaa tietokantaan.</p>
         </div>
       </div>
     </section>
@@ -712,6 +867,22 @@
             <div class="progress-legend"><span><i class="legend-dot"></i> Vapaa päivä</span><span><i class="legend-dot cyan"></i> Pro-demo</span></div>
           </aside>
         </div>
+        <div class="custom-goals-panel glass reveal" id="custom-goals">
+          <div class="custom-goals-head">
+            <div><h3>Omat tavoitteet kalenteriin</h3><p>Lisää itsellesi merkityksellisiä tekoja mille tahansa päivälle. Voit muokata, merkitä tehdyksi tai poistaa tavoitteita. Omat tavoitteet eivät avaa lukittuja Pro-rutiineja.</p></div>
+            <span class="custom-goal-count" id="custom-goal-count">0 / 30 tavoitetta</span>
+          </div>
+          <form class="custom-goal-form" id="custom-goal-form">
+            <input id="custom-goal-id" type="hidden">
+            <div class="field"><label class="field-label" for="custom-goal-input">Uusi tavoite</label><input class="field-input" id="custom-goal-input" type="text" minlength="2" maxlength="120" placeholder="Esim. Kävelen 20 minuuttia lounastauolla" required></div>
+            <div class="field"><label class="field-label" for="custom-goal-day">Kalenteripäivä</label><select class="field-input" id="custom-goal-day"><option value="1">Päivä 1</option><option value="2">Päivä 2</option><option value="3">Päivä 3</option><option value="4">Päivä 4</option><option value="5">Päivä 5</option><option value="6">Päivä 6</option><option value="7">Päivä 7</option></select></div>
+            <button class="button-primary" id="custom-goal-submit" type="submit"><span id="custom-goal-submit-label">Lisää tavoite</span></button>
+            <button class="button-ghost" id="custom-goal-cancel" type="button" hidden>Peruuta muokkaus</button>
+          </form>
+          <div class="form-error" id="custom-goal-error" role="alert" hidden></div>
+          <div class="custom-goal-list" id="custom-goals-list" aria-live="polite"></div>
+          <p class="local-note"><svg class="icon" aria-hidden="true"><use href="#icon-shield"/></svg> Tavoitteet tallentuvat vain tämän selaimen localStorage-muistiin. Ne eivät siirry Supabaseen tai muulle palvelimelle.</p>
+        </div>
       </div>
     </section>
   </main>
@@ -726,7 +897,7 @@
           </a>
           <p>Suomalainen longevity-alusta tieteelle, ravinnolle, liikkeelle ja älykkäälle datan tulkinnalle. Infinite current – elinvoiman jatkuva virta.</p>
         </div>
-        <nav class="footer-links" aria-label="Alatunnisteen navigaatio"><a href="#science">Tietopankki</a><a href="#exercise">Harjoitukset</a><a href="#planner">Suunnittelija</a><a href="#calendar">Pro-kalenteri</a></nav>
+        <nav class="footer-links" aria-label="Alatunnisteen navigaatio"><a href="#science">Tietopankki</a><a href="#exercise">Harjoitukset</a><a href="#planner">Suunnittelija</a><a href="#biological-age">Hyvinvointi-ikä</a><a href="#custom-goals">Omat tavoitteet</a><a href="#calendar">Pro-kalenteri</a></nav>
       </div>
       <div class="medical-disclaimer"><svg class="icon" aria-hidden="true"><use href="#icon-alert"/></svg><div><strong>Lääketieteellinen vastuuvapauslauseke:</strong> InfiCurrent tarjoaa yleistä hyvinvointi- ja koulutustietoa, ei lääketieteellistä diagnoosia, hoitoa tai henkilökohtaista lääkärin neuvoa. Laskurin tulokset ovat suuntaa antavia arvioita. Keskustele lääkärin tai laillistetun ravitsemusterapeutin kanssa ennen merkittäviä ruokavalio-, liikunta- tai ravintolisämuutoksia, erityisesti jos olet raskaana, imetät, sinulla on sairaus tai käytät lääkitystä. Kovat intervallit ja paasto eivät sovi kaikille. Hätätilanteessa ota yhteys paikalliseen hätänumeroon.</div></div>
       <div class="footer-bottom"><span>© <span id="current-year"></span> InfiCurrent. Kaikki oikeudet pidätetään.</span><span>Pro-kalenteri on toiminnallinen demo ilman maksutoimintoa.</span></div>
@@ -847,6 +1018,26 @@
     let completedDays = new Set();
     let taskStates = {};
     let toastTimer;
+    const ageForm = document.getElementById('age-form');
+    const customGoalForm = document.getElementById('custom-goal-form');
+    const customGoalInput = document.getElementById('custom-goal-input');
+    const customGoalDay = document.getElementById('custom-goal-day');
+    const customGoalId = document.getElementById('custom-goal-id');
+    const customGoalSubmitLabel = document.getElementById('custom-goal-submit-label');
+    const customGoalCancel = document.getElementById('custom-goal-cancel');
+    const customGoalError = document.getElementById('custom-goal-error');
+    const customGoalsList = document.getElementById('custom-goals-list');
+    const aiMealForm = document.getElementById('ai-meal-form');
+    const aiMealSection = document.getElementById('ai-meal-planner');
+    const aiMealStatus = document.getElementById('ai-meal-status');
+    const aiMealResults = document.getElementById('ai-meal-results');
+    const aiMealSubmit = document.getElementById('ai-meal-submit');
+    const aiMealSubmitLabel = document.getElementById('ai-meal-submit-label');
+    const aiDiet = document.getElementById('ai-diet');
+    const aiMealConsent = document.getElementById('ai-meal-consent');
+    let latestNutrition = null;
+    let customGoals = [];
+    let editingGoalId = null;
 
     function readLocalState() {
       try {
@@ -870,6 +1061,228 @@
         localStorage.setItem('inficurrent-tasks', JSON.stringify(taskStates));
       } catch (error) {
         return;
+      }
+    }
+
+    function calculateWellnessAge(values) {
+      let score = 50;
+      const factors = [];
+      const adjust = (label, points, detail) => {
+        score += points;
+        factors.push({ label, points, detail });
+      };
+      if (values.exercise >= 150 && values.exercise <= 300) adjust('Viikoittainen liikunta', 10, 'Liikuntasuositusten mukainen 150–300 minuuttia kohtuukuormitteista liikuntaa.');
+      else if (values.exercise > 300) adjust('Viikoittainen liikunta', 8, 'Runsas liikunta voi tukea kuntoa, kun palautuminen on riittävää.');
+      else if (values.exercise >= 60) adjust('Viikoittainen liikunta', -2, 'Liikettä on jo mukana, mutta määrää voisi lisätä omaa kuntoa kuunnellen.');
+      else adjust('Viikoittainen liikunta', -10, 'Vähäinen viikoittainen liikunta on selkeä kehittämiskohde.');
+      if (values.sleep >= 7 && values.sleep <= 9) adjust('Unen määrä', 8, 'Useimmille aikuisille sopiva 7–9 tunnin yöuni tukee palautumista.');
+      else if (values.sleep >= 6) adjust('Unen määrä', -4, 'Uni voi jäädä lyhyeksi; tarkastele sekä määrää että laatua.');
+      else if (values.sleep < 6) adjust('Unen määrä', -12, 'Hyvin lyhyt yöuni voi heikentää palautumista ja vireyttä.');
+      else adjust('Unen määrä', 0, 'Pitkä uni voi olla yksilöllinen tarve tai merkki kuormituksesta; arvioi kokonaisuutta.');
+      if (values.restingHeartRate < 60) adjust('Leposyke', 4, 'Matala leposyke voi liittyä hyvään kestävyyskuntoon, mutta on aina yksilöllinen.');
+      else if (values.restingHeartRate <= 80) adjust('Leposyke', 2, 'Leposyke on tässä mallissa neutraalilla tai suotuisalla alueella.');
+      else if (values.restingHeartRate <= 100) adjust('Leposyke', -4, 'Koholla oleva leposyke voi liittyä muun muassa kuormitukseen tai kuntoon.');
+      else adjust('Leposyke', -8, 'Selvästi koholla oleva leposyke on syy tarkastella palautumista ja tarvittaessa kysyä ammattilaiselta.');
+      if (values.plants >= 6) adjust('Kasvien määrä', 7, 'Runsas ja monipuolinen kasvien käyttö tukee kuidun ja polyfenolien saantia.');
+      else if (values.plants >= 4) adjust('Kasvien määrä', 5, 'Hyvä kasvien määrä; värien kirjo on edelleen tärkeää.');
+      else if (values.plants >= 2) adjust('Kasvien määrä', -2, 'Kasvien määrää voisi lisätä vähitellen aterioille.');
+      else adjust('Kasvien määrä', -8, 'Vähäinen kasvien käyttö on selkeä ja usein helposti muutettava kehittämiskohde.');
+      if (values.smoking === 'never') adjust('Tupakointi', 8, 'Tupakoimattomuus on yksi vahvimmista terveyttä tukevista valinnoista.');
+      else if (values.smoking === 'former') adjust('Tupakointi', -2, 'Lopettaminen on merkittävä terveysteko; malli ei mittaa lopettamisesta kulunutta aikaa.');
+      else adjust('Tupakointi', -18, 'Nykyinen tupakointi kuormittaa terveyttä merkittävästi. Lopettamiseen on saatavilla tukea.');
+      if (values.stress === 'low') adjust('Koettu stressi', 5, 'Hallittava stressi ja riittävä palautuminen tukevat kokonaisuutta.');
+      else if (values.stress === 'moderate') adjust('Koettu stressi', 0, 'Ajoittainen kuormitus kuuluu elämään; palautumisen keinot ovat tärkeitä.');
+      else adjust('Koettu stressi', -8, 'Jatkuva kuormitus voi heikentää palautumista ja arjen valintoja.');
+      const normalizedScore = Math.max(0, Math.min(100, Math.round(score)));
+      const offset = Math.max(-5, Math.min(5, Math.round((50 - normalizedScore) / 10)));
+      const estimatedAge = Math.max(18, Math.min(100, values.chronologicalAge + offset));
+      return { score: normalizedScore, offset, estimatedAge, factors };
+    }
+
+    function renderWellnessAge(result, chronologicalAge) {
+      document.getElementById('age-placeholder').hidden = true;
+      document.getElementById('age-results').hidden = false;
+      document.getElementById('age-estimate').textContent = String(result.estimatedAge);
+      document.getElementById('age-score').textContent = `${result.score} / 100`;
+      document.getElementById('age-score-bar').style.width = `${result.score}%`;
+      document.getElementById('age-score-track').setAttribute('aria-label', `Hyvinvointi-indeksi ${result.score} / 100`);
+      const difference = result.estimatedAge - chronologicalAge;
+      const delta = difference < 0
+        ? `Arvio on ${Math.abs(difference)} vuotta kronologista ikääsi nuorempi. Tämä on vain elämäntapa-indeksin suunta, ei mitattu biologinen ikä.`
+        : difference > 0
+          ? `Arvio on ${difference} vuotta kronologista ikääsi vanhempi. Valitse yksi tekijä, jota haluat kehittää – et koko elämää kerralla.`
+          : 'Arvio on samalla tasolla kuin kronologinen ikäsi. Jatka niitä tapoja, jotka tukevat juuri sinun arkeasi.';
+      const deltaElement = document.getElementById('age-delta');
+      deltaElement.textContent = delta;
+      deltaElement.style.color = difference > 0 ? '#fcd34d' : '#a7f3d0';
+      document.getElementById('age-factors').innerHTML = result.factors.map(factor => `
+        <div class="age-factor"><div class="age-factor-head"><strong>${factor.label}</strong><span class="age-factor-points ${factor.points >= 0 ? 'positive' : 'negative'}">${factor.points > 0 ? '+' : ''}${factor.points}</span></div><p>${factor.detail}</p></div>
+      `).join('');
+    }
+
+    function readCustomGoals() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem('inficurrent-custom-goals') || '[]');
+        customGoals = Array.isArray(parsed) ? parsed.map(goal => ({
+          id: typeof goal?.id === 'string' ? goal.id.slice(0, 80) : '',
+          text: typeof goal?.text === 'string' ? goal.text.trim().slice(0, 120) : '',
+          day: Number(goal?.day),
+          completed: Boolean(goal?.completed)
+        })).filter(goal => goal.id && goal.text.length >= 2 && Number.isInteger(goal.day) && goal.day >= 1 && goal.day <= 7).slice(0, 30) : [];
+      } catch (error) {
+        customGoals = [];
+      }
+    }
+
+    function saveCustomGoals() {
+      try {
+        localStorage.setItem('inficurrent-custom-goals', JSON.stringify(customGoals));
+        return true;
+      } catch (error) {
+        return false;
+      }
+    }
+
+    function escapeHtml(value) {
+      const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' };
+      return String(value).replace(/[&<>"']/g, character => entities[character]);
+    }
+
+    function createGoalId() {
+      if (window.crypto && typeof window.crypto.randomUUID === 'function') return window.crypto.randomUUID();
+      return `goal-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+    }
+
+    function renderCustomGoals() {
+      document.getElementById('custom-goal-count').textContent = `${customGoals.length} / 30 tavoitetta`;
+      if (!customGoals.length) {
+        customGoalsList.innerHTML = '<div class="empty-state">Ei vielä omia tavoitteita. Lisää ensimmäinen pieni teko yllä olevalla lomakkeella.</div>';
+        return;
+      }
+      customGoalsList.innerHTML = customGoals.map(goal => {
+        const id = escapeHtml(goal.id);
+        const text = escapeHtml(goal.text);
+        return `<article class="custom-goal-item ${goal.completed ? 'is-done' : ''}"><input type="checkbox" data-goal-toggle="${id}" aria-label="Merkitse tavoite tehdyksi: ${text}" ${goal.completed ? 'checked' : ''}><div class="custom-goal-content"><span class="goal-day-badge">Päivä ${goal.day}</span><p>${text}</p></div><div class="custom-goal-actions"><button class="icon-button" type="button" data-action="edit" data-goal-id="${id}">Muokkaa</button><button class="icon-button danger" type="button" data-action="delete" data-goal-id="${id}">Poista</button></div></article>`;
+      }).join('');
+    }
+
+    function resetCustomGoalForm() {
+      editingGoalId = null;
+      customGoalId.value = '';
+      customGoalInput.value = '';
+      customGoalDay.value = '1';
+      customGoalSubmitLabel.textContent = 'Lisää tavoite';
+      customGoalCancel.hidden = true;
+      customGoalError.hidden = true;
+    }
+
+    function setAiStatus(message, type = '') {
+      aiMealStatus.textContent = message;
+      aiMealStatus.classList.remove('error', 'success');
+      if (type) aiMealStatus.classList.add(type);
+    }
+
+    function prepareAiMealPlanner(values, plan) {
+      latestNutrition = {
+        weight: values.weight,
+        height: values.height,
+        age: values.age,
+        sex: values.sex,
+        activity: values.activity,
+        goal: values.goal,
+        calories: plan.calories,
+        protein: plan.protein,
+        fat: plan.fat,
+        carbs: plan.carbs,
+        fiber: plan.fiber,
+        lowEnergy: plan.lowEnergy
+      };
+      aiMealSection.hidden = false;
+      aiMealResults.innerHTML = '';
+      aiMealConsent.checked = false;
+      aiMealSubmit.disabled = plan.lowEnergy;
+      setAiStatus(plan.lowEnergy
+        ? 'Energia-arvio on poikkeuksellisen pieni, joten automaattista ruokalistaa ei luoda. Pyydä ensin ammattilaisen yksilöllinen arvio.'
+        : `Valmis käyttämään pohjana ${plan.calories.toLocaleString('fi-FI')} kcal ja ${plan.protein} g proteiinia päivässä. Valitse toiveet ja anna suostumus lähettämiselle.`);
+    }
+
+    function appendTextElement(parent, tag, className, text) {
+      const element = document.createElement(tag);
+      if (className) element.className = className;
+      element.textContent = String(text);
+      parent.appendChild(element);
+      return element;
+    }
+
+    function renderAiMealPlan(data) {
+      if (!data || !Array.isArray(data.days) || data.days.length !== 7) throw new Error('Palvelu palautti odottamattoman ruokalistan. Yritä uudelleen.');
+      const weekdays = ['Maanantai', 'Tiistai', 'Keskiviikko', 'Torstai', 'Perjantai', 'Lauantai', 'Sunnuntai'];
+      aiMealResults.innerHTML = '';
+      data.days.forEach((day, dayIndex) => {
+        if (!day || !Array.isArray(day.meals) || day.meals.length !== 4) throw new Error('Ruokalistan päivärakenteessa oli puutteita. Yritä uudelleen.');
+        const card = document.createElement('article');
+        card.className = 'ai-day-card';
+        appendTextElement(card, 'h3', '', weekdays[dayIndex]);
+        const list = document.createElement('div');
+        list.className = 'ai-meal-list';
+        day.meals.forEach((meal, mealIndex) => {
+          if (!meal || typeof meal.name !== 'string' || typeof meal.description !== 'string') throw new Error('Ruokalistan ateriatiedoissa oli puutteita. Yritä uudelleen.');
+          const calories = Number(meal.calories);
+          const protein = Number(meal.protein);
+          if (!Number.isFinite(calories) || !Number.isFinite(protein) || calories < 0 || protein < 0) throw new Error('Ruokalistan ravintoarvot olivat virheelliset. Yritä uudelleen.');
+          const item = document.createElement('div');
+          item.className = 'ai-meal';
+          appendTextElement(item, 'span', 'ai-meal-type', ['Aamiainen', 'Lounas', 'Välipala', 'Päivällinen'][mealIndex]);
+          appendTextElement(item, 'h4', '', meal.name);
+          appendTextElement(item, 'p', '', meal.description);
+          appendTextElement(item, 'span', 'ai-meal-meta', `Noin ${Math.round(calories)} kcal · ${Math.round(protein)} g proteiinia`);
+          list.appendChild(item);
+        });
+        card.appendChild(list);
+        aiMealResults.appendChild(card);
+      });
+      if (typeof data.note === 'string' && data.note.trim()) appendTextElement(aiMealResults, 'p', 'ai-meal-note', data.note.trim());
+    }
+
+    async function handleAiMealSubmit(event) {
+      event.preventDefault();
+      if (!latestNutrition) {
+        setAiStatus('Laske ravintosuunnitelma ensin.', 'error');
+        return;
+      }
+      if (!aiMealForm.checkValidity()) {
+        aiMealForm.reportValidity();
+        setAiStatus('Valitse ruokavalio ja hyväksy tietojen lähettäminen ennen ruokalistan luomista.', 'error');
+        return;
+      }
+      if (latestNutrition.lowEnergy) {
+        setAiStatus('Poikkeuksellisen pienen energia-arvion vuoksi ruokalistaa ei luoda automaattisesti.', 'error');
+        return;
+      }
+      const exclusions = [...aiMealForm.querySelectorAll('input[name="exclusions"]:checked')].map(input => input.value);
+      const payload = { ...latestNutrition, diet: aiDiet.value, exclusions, consent: aiMealConsent.checked };
+      aiMealSubmit.disabled = true;
+      aiMealSubmitLabel.textContent = 'Luodaan ruokalistaa…';
+      aiMealResults.innerHTML = '';
+      setAiStatus('Mistral muodostaa seitsemän päivän ehdotusta. Tämä voi kestää hetken.');
+      try {
+        const response = await fetch('/api/inficurrent/meal-plan', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(typeof data.error === 'string' ? data.error : 'Ruokalistan luominen ei onnistunut. Yritä hetken kuluttua uudelleen.');
+        renderAiMealPlan(data);
+        setAiStatus('Viikkoruokalista on valmis. Tarkista ainesosat ja sovita annokset omaan arkeesi.', 'success');
+      } catch (error) {
+        const message = error?.name === 'TypeError'
+          ? 'Ruokalistapalveluun ei saada yhteyttä. Tarkista, että API-reitti on käytössä ja Mistral-avain on määritetty palvelimelle.'
+          : error?.message || 'Ruokalistan luominen ei onnistunut. Yritä uudelleen.';
+        setAiStatus(message, 'error');
+      } finally {
+        aiMealSubmit.disabled = Boolean(latestNutrition?.lowEnergy);
+        aiMealSubmitLabel.textContent = 'Luo viikon ruokalista';
       }
     }
 
@@ -1035,9 +1448,116 @@
     menuButton.addEventListener('click', () => setMenu(mobileMenu.hidden));
     mobileMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenu(false)));
     window.addEventListener('resize', () => {
-      if (window.innerWidth > 860 && !mobileMenu.hidden) setMenu(false);
+      if (window.innerWidth > 1080 && !mobileMenu.hidden) setMenu(false);
     });
     window.addEventListener('scroll', () => header.classList.toggle('is-scrolled', window.scrollY > 16), { passive: true });
+
+    ageForm.addEventListener('submit', event => {
+      event.preventDefault();
+      const errorElement = document.getElementById('age-form-error');
+      errorElement.hidden = true;
+      if (!ageForm.checkValidity()) {
+        errorElement.textContent = 'Tarkista ikä, leposyke, uni ja viikoittainen liikuntamäärä.';
+        errorElement.hidden = false;
+        ageForm.reportValidity();
+        return;
+      }
+      const values = {
+        chronologicalAge: Number(document.getElementById('chronological-age').value),
+        restingHeartRate: Number(document.getElementById('resting-heart-rate').value),
+        sleep: Number(document.getElementById('sleep-hours').value),
+        exercise: Number(document.getElementById('exercise-minutes').value),
+        plants: Number(document.getElementById('plant-servings').value),
+        smoking: document.getElementById('smoking-status').value,
+        stress: document.getElementById('stress-level').value
+      };
+      if (![values.chronologicalAge, values.restingHeartRate, values.sleep, values.exercise, values.plants].every(Number.isFinite)) {
+        errorElement.textContent = 'Täytä kaikki numeeriset kentät kelvollisilla arvoilla.';
+        errorElement.hidden = false;
+        return;
+      }
+      renderWellnessAge(calculateWellnessAge(values), values.chronologicalAge);
+      document.getElementById('age-result-title').focus({ preventScroll: true });
+    });
+
+    customGoalForm.addEventListener('submit', event => {
+      event.preventDefault();
+      customGoalError.hidden = true;
+      const text = customGoalInput.value.trim();
+      const day = Number(customGoalDay.value);
+      if (text.length < 2 || text.length > 120 || !Number.isInteger(day) || day < 1 || day > 7) {
+        customGoalError.textContent = 'Kirjoita 2–120 merkkiä pitkä tavoite ja valitse päivä 1–7.';
+        customGoalError.hidden = false;
+        return;
+      }
+      const wasEditing = Boolean(editingGoalId);
+      if (wasEditing) {
+        const goal = customGoals.find(item => item.id === editingGoalId);
+        if (!goal) {
+          resetCustomGoalForm();
+          customGoalError.textContent = 'Muokattavaa tavoitetta ei enää löydy. Päivitä näkymä ja yritä uudelleen.';
+          customGoalError.hidden = false;
+          return;
+        }
+        goal.text = text;
+        goal.day = day;
+      } else {
+        if (customGoals.length >= 30) {
+          customGoalError.textContent = 'Voit tallentaa enintään 30 omaa tavoitetta. Poista ensin tarpeeton tavoite.';
+          customGoalError.hidden = false;
+          return;
+        }
+        customGoals.push({ id: createGoalId(), text, day, completed: false });
+      }
+      const saved = saveCustomGoals();
+      renderCustomGoals();
+      resetCustomGoalForm();
+      showToast(saved
+        ? wasEditing ? 'Oma tavoite päivitetty.' : 'Uusi tavoite lisätty kalenteriin.'
+        : 'Tavoite on käytössä vain väliaikaisesti, koska selain esti pysyvän tallennuksen.');
+    });
+
+    customGoalCancel.addEventListener('click', () => {
+      resetCustomGoalForm();
+      customGoalInput.focus();
+    });
+
+    customGoalsList.addEventListener('click', event => {
+      const button = event.target.closest('button[data-action]');
+      if (!button) return;
+      const goal = customGoals.find(item => item.id === button.dataset.goalId);
+      if (!goal) return;
+      if (button.dataset.action === 'edit') {
+        editingGoalId = goal.id;
+        customGoalId.value = goal.id;
+        customGoalInput.value = goal.text;
+        customGoalDay.value = String(goal.day);
+        customGoalSubmitLabel.textContent = 'Tallenna muutos';
+        customGoalCancel.hidden = false;
+        customGoalError.hidden = true;
+        customGoalInput.focus();
+      }
+      if (button.dataset.action === 'delete' && window.confirm('Poistetaanko tämä oma tavoite?')) {
+        customGoals = customGoals.filter(item => item.id !== goal.id);
+        if (editingGoalId === goal.id) resetCustomGoalForm();
+        const saved = saveCustomGoals();
+        renderCustomGoals();
+        showToast(saved ? 'Oma tavoite poistettu.' : 'Tavoite poistettiin vain väliaikaisesti, koska selain esti tallennuksen.');
+      }
+    });
+
+    customGoalsList.addEventListener('change', event => {
+      const checkbox = event.target.closest('input[data-goal-toggle]');
+      if (!checkbox) return;
+      const goal = customGoals.find(item => item.id === checkbox.dataset.goalToggle);
+      if (!goal) return;
+      goal.completed = checkbox.checked;
+      const saved = saveCustomGoals();
+      renderCustomGoals();
+      if (!saved) showToast('Muutos on vain väliaikainen, koska selain esti pysyvän tallennuksen.');
+    });
+
+    aiMealForm.addEventListener('submit', handleAiMealSubmit);
 
     form.addEventListener('submit', event => {
       event.preventDefault();
@@ -1062,7 +1582,9 @@
         formError.hidden = false;
         return;
       }
-      renderPlan(calculatePlan(values));
+      const plan = calculatePlan(values);
+      renderPlan(plan);
+      prepareAiMealPlanner(values, plan);
       document.getElementById('result-title').focus({ preventScroll: true });
     });
 
@@ -1088,6 +1610,8 @@
 
     document.getElementById('current-year').textContent = new Date().getFullYear();
     readLocalState();
+    readCustomGoals();
+    renderCustomGoals();
     renderCalendar();
     renderRoutine();
     header.classList.toggle('is-scrolled', window.scrollY > 16);
